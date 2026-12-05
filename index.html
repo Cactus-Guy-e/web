@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Cactus Guy — Personal Profile</title>
+  <meta content="A quick look at my favourite things, the tools I work with, and how to reach me." name="description"/>
+
+  <!-- Fonts: Syne (display), Plus Jakarta Sans (body), JetBrains Mono (labels), Playfair Display Italic (script) -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noir: {
+              bg: '#09090b',
+              surface: '#131315',
+              lowest: '#0e0e10',
+              low: '#1c1b1d',
+              container: '#201f22',
+              high: '#2a2a2c',
+              highest: '#353437'
+            },
+            accent: {
+              DEFAULT: '#ef4444',
+              bright: '#dc2626',
+              deep: '#991b1b',
+              dark: '#7f1d1d',
+              muted: 'rgba(239, 68, 68, 0.15)'
+            },
+            ink: {
+              DEFAULT: '#e5e1e4',
+              variant: '#a1a1aa',
+              faint: '#71717a'
+            },
+            divider: '#27272a',
+            'divider-bright': '#3f3f46',
+            fav: '#22c55e'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            script: ['"Playfair Display"', 'serif']
+          },
+          letterSpacing: {
+            editorial: '0.15em',
+            meta: '0.12em'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style data-purpose="design-system-typography">
+    .font-giant {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.84;
+      text-transform: uppercase;
+    }
+    .font-script {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+    .label-mono {
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .text-glow {
+      text-shadow: 0 0 35px rgba(239, 68, 68, 0.45);
+    }
+    .editorial-glow {
+      box-shadow: 0 16px 36px -12px rgba(239, 68, 68, 0.15);
+    }
+    .crimson-glow {
+      box-shadow: 0 0 45px -10px rgba(239, 68, 68, 0.35);
+    }
+    .hero-halo {
+      background: radial-gradient(circle, rgba(153, 27, 27, 0.35) 0%, rgba(9, 9, 11, 0) 70%);
+    }
+  </style>
+</head>
+
+<body class="bg-noir-bg text-ink font-sans antialiased selection:bg-accent selection:text-white">
+
+  <!-- BEGIN: Navigation / Top Bar -->
+  <header class="w-full border-b border-divider bg-noir-bg/90 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 label-mono text-[10px] sm:text-[11px] font-semibold text-accent">
+        <span class="inline-block w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        <span class="hover:text-white transition-colors duration-200">CACTUS GUY — PERSONAL PROFILE</span>
+      </div>
+      <div class="flex items-center gap-2 label-mono text-[10px] sm:text-[11px] text-zinc-400">
+        <span class="hidden sm:inline">OPEN TO CHAT</span>
+        <span class="text-accent text-base leading-none">✦</span>
+      </div>
+    </div>
+  </header>
+  <!-- END: Navigation / Top Bar -->
+
+  <main>
+
+    <!-- BEGIN: Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-16 lg:pb-24 border-b border-divider" data-purpose="hero-banner">
+      <!-- Ambient glow -->
+      <div class="hero-halo absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[560px] blur-[100px] pointer-events-none rounded-full"></div>
+
+      <!-- Giant background wordmark -->
+      <div class="max-w-7xl mx-auto px-4 relative select-none pointer-events-none">
+        <div class="w-full text-center">
+          <h1 class="font-giant text-[19vw] lg:text-[230px] text-accent-dark/80 tracking-tight leading-none select-none">PROFILE</h1>
+        </div>
+      </div>
+
+      <!-- Foreground content -->
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 -mt-[13vw] sm:-mt-[135px] lg:-mt-[180px] relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
+          <!-- Left: intro -->
+          <div class="lg:col-span-4 z-20 pb-4">
+            <h2 class="font-giant text-7xl sm:text-8xl lg:text-[94px] text-white tracking-tight leading-[0.86] mb-4">CACTUS<br/>GUY</h2>
+            <h3 class="label-mono text-[11px] font-bold text-accent mb-3">ABOUT ME</h3>
+            <p class="text-sm leading-relaxed text-zinc-400 max-w-sm mb-6 font-normal">
+              A little corner of the internet about the things I like, the tools I work with, and the easiest way to reach me. Green, Sonic, and a good mystery are never far away.
+            </p>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent-dark/60 bg-accent-muted/40 text-accent label-mono text-[10px]">
+              <i class="fa-solid fa-earth-americas text-[13px]"></i>
+              <span class="text-red-300">OPEN TO CHAT</span>
+            </div>
+          </div>
+
+          <!-- Center: stylized profile card -->
+          <div class="lg:col-span-5 flex justify-center items-end relative">
+            <div class="relative w-full max-w-[380px] lg:max-w-[420px] h-[470px] sm:h-[530px] lg:h-[590px] rounded-lg overflow-hidden border border-divider bg-gradient-to-b from-[#1a0a0b] via-[#101012] to-[#0b0b0d] shadow-2xl flex flex-col items-center justify-center group">
+              <!-- Card top bar -->
+              <div class="absolute top-0 left-0 right-0 flex items-center justify-between px-5 py-3.5 border-b border-divider">
+                <span class="label-mono text-[9px] text-ink-faint">PROFILE / 001</span>
+                <span class="flex items-center gap-1.5 label-mono text-[9px] text-accent">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>ACTIVE
+                </span>
+              </div>
+
+              <!-- Monogram avatar -->
+              <div class="relative mt-2">
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-divider-bright bg-noir-surface flex items-center justify-center crimson-glow">
+                  <span class="font-giant text-6xl sm:text-7xl text-white tracking-tight">CG</span>
+                </div>
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-accent text-white label-mono text-[9px] whitespace-nowrap shadow-lg">
+                  CACTUS GUY
+                </div>
+              </div>
+
+              <!-- Quick chips -->
+              <div class="mt-12 grid grid-cols-2 gap-2.5 w-full px-5">
+                <div class="flex items-center gap-3 rounded-md border border-divider bg-noir-lowest/80 px-3 py-3">
+                  <i class="fa-solid fa-palette text-accent text-sm"></i>
+                  <div>
+                    <span class="label-mono block text-[8px] text-ink-faint leading-none">FAV COLOUR</span>
+                    <span class="block text-xs font-semibold text-white mt-1.5">GREEN</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 rounded-md border border-divider bg-noir-lowest/80 px-3 py-3">
+                  <i class="fa-solid fa-gamepad text-accent text-sm"></i>
+                  <div>
+                    <span class="label-mono block text-[8px] text-ink-faint leading-none">FAV GAME</span>
+                    <span class="block text-xs font-semibold text-white mt-1.5">SONIC</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 rounded-md border border-divider bg-noir-lowest/80 px-3 py-3">
+                  <i class="fa-solid fa-magnifying-glass text-accent text-sm"></i>
+                  <div>
+                    <span class="label-mono block text-[8px] text-ink-faint leading-none">WATCHES</span>
+                    <span class="block text-xs font-semibold text-white mt-1.5 leading-tight">DETECTIVE CONAN</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 rounded-md border border-divider bg-noir-lowest/80 px-3 py-3">
+                  <i class="fa-brands fa-whatsapp text-fav text-sm"></i>
+                  <div>
+                    <span class="label-mono block text-[8px] text-ink-faint leading-none">WHATSAPP</span>
+                    <span class="block text-xs font-semibold text-white mt-1.5">YES</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="absolute bottom-0 left-0 right-0 px-5 py-4 border-t border-divider flex items-center justify-between">
+                <span class="label-mono text-[9px] text-ink-faint">PYTHON · HTML · CSS</span>
+                <span class="flex items-center gap-1.5 label-mono text-[9px] text-ink-variant"><span class="w-2 h-2 rounded-full bg-fav"></span>GREEN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: quote + stats -->
+          <div class="lg:col-span-3 flex flex-col justify-between h-full gap-10 lg:gap-14 pb-4">
+            <div class="flex items-start gap-3 p-4 rounded-lg border border-divider bg-noir-lowest/80 backdrop-blur-sm max-w-xs ml-auto">
+              <span class="text-accent text-lg font-bold">✦</span>
+              <p class="text-xs sm:text-sm text-zinc-300 font-medium leading-snug">
+                Favourites, tools, and a way to say hello — all in one place.
+              </p>
+            </div>
+
+            <div class="space-y-6 pt-4 border-t lg:border-t-0 border-divider">
+              <div class="flex items-baseline gap-4">
+                <span class="font-giant text-5xl lg:text-6xl text-accent tracking-tight leading-none text-glow">03</span>
+                <span class="label-mono text-[11px] font-semibold text-zinc-400 leading-snug">TOOLS I<br/>WORK WITH</span>
+              </div>
+              <div class="flex items-baseline gap-4">
+                <span class="font-giant text-5xl lg:text-6xl text-accent tracking-tight leading-none">02</span>
+                <span class="label-mono text-[11px] font-semibold text-zinc-400 leading-snug">COMIC<br/>PICKS</span>
+              </div>
+              <div class="flex items-baseline gap-4">
+                <span class="font-giant text-5xl lg:text-6xl text-accent tracking-tight leading-none">01</span>
+                <span class="label-mono text-[11px] font-semibold text-zinc-400 leading-snug">DETECTIVE<br/>I WATCH</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- END: Hero Section -->
+
+    <!-- BEGIN: Favourites Section -->
+    <section class="py-20 lg:py-28 max-w-7xl mx-auto px-6 lg:px-12 border-b border-divider" data-purpose="favourites">
+      <div class="flex items-center justify-between border-b border-divider-bright pb-6 mb-12">
+        <h2 class="label-mono text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 bg-accent inline-block"></span>
+          FAVOURITES
+        </h2>
+        <span class="label-mono text-[10px] sm:text-xs text-zinc-500">THE THINGS I LOVE</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8">
+
+        <!-- Favourite colour -->
+        <article class="group relative col-span-1 md:col-span-1 lg:col-span-4 min-h-[250px] rounded-lg border border-divider bg-noir-surface p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="w-10 h-10 rounded-full border border-divider-bright bg-noir-low flex items-center justify-center text-accent group-hover:border-accent transition-colors">
+              <i class="fa-solid fa-palette text-sm"></i>
+            </span>
+            <span class="label-mono text-[10px] text-ink-faint">01 / 05</span>
+          </div>
+          <div class="mt-9">
+            <p class="label-mono text-[10px] text-accent mb-2">FAVOURITE COLOUR</p>
+            <h3 class="font-display text-3xl font-extrabold uppercase tracking-tight text-white">GREEN</h3>
+            <p class="text-sm text-zinc-400 mt-2 max-w-[230px] leading-relaxed">My favourite colour. Fresh, calm and a little bit electric.</p>
+          </div>
+          <div class="absolute right-6 bottom-6 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-fav border border-white/20 shadow-lg"></span>
+            <span class="label-mono text-[9px] text-ink-faint">#22C55E</span>
+          </div>
+        </article>
+
+        <!-- Favourite game -->
+        <article class="group relative col-span-1 md:col-span-1 lg:col-span-4 min-h-[250px] rounded-lg border border-divider bg-noir-surface p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="w-10 h-10 rounded-full border border-divider-bright bg-noir-low flex items-center justify-center text-accent group-hover:border-accent transition-colors">
+              <i class="fa-solid fa-gamepad text-sm"></i>
+            </span>
+            <span class="label-mono text-[10px] text-ink-faint">02 / 05</span>
+          </div>
+          <div class="mt-9">
+            <p class="label-mono text-[10px] text-accent mb-2">FAVOURITE GAME</p>
+            <h3 class="font-display text-3xl font-extrabold uppercase tracking-tight text-white">SONIC</h3>
+            <p class="text-sm text-zinc-400 mt-2 max-w-[230px] leading-relaxed">Loops, speed and that unmistakable blue blur.</p>
+          </div>
+          <div class="absolute right-6 bottom-6 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-[#29b6f6] border border-white/20 shadow-lg"></span>
+            <span class="label-mono text-[9px] text-ink-faint">SPEED</span>
+          </div>
+        </article>
+
+        <!-- Watches -->
+        <article class="group relative col-span-1 md:col-span-1 lg:col-span-4 min-h-[250px] rounded-lg border border-divider bg-noir-surface p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="w-10 h-10 rounded-full border border-divider-bright bg-noir-low flex items-center justify-center text-accent group-hover:border-accent transition-colors">
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </span>
+            <span class="label-mono text-[10px] text-ink-faint">03 / 05</span>
+          </div>
+          <div class="mt-9">
+            <p class="label-mono text-[10px] text-accent mb-2">WHAT I WATCH</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white leading-tight">DETECTIVE<br/>CONAN</h3>
+            <p class="text-sm text-zinc-400 mt-2 max-w-[230px] leading-relaxed">Clues, suspects and the occasional “Aha!” moment.</p>
+          </div>
+          <div class="absolute right-6 bottom-6 label-mono text-[9px] text-ink-faint">MYSTERY · ONGOING</div>
+        </article>
+
+        <!-- Comic books -->
+        <article class="group relative md:col-span-2 lg:col-span-6 min-h-[230px] rounded-lg border border-divider bg-noir-surface p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="w-10 h-10 rounded-full border border-divider-bright bg-noir-low flex items-center justify-center text-accent group-hover:border-accent transition-colors">
+              <i class="fa-solid fa-book-open text-sm"></i>
+            </span>
+            <span class="label-mono text-[10px] text-ink-faint">04 / 05</span>
+          </div>
+          <div class="mt-8">
+            <p class="label-mono text-[10px] text-accent mb-2">FAVOURITE COMIC BOOKS</p>
+            <h3 class="font-display text-3xl font-extrabold uppercase tracking-tight text-white">SONIC <span class="text-accent">/</span> WIMPY KID</h3>
+            <p class="text-sm text-zinc-400 mt-2 max-w-lg leading-relaxed">My two go-to comic picks — fast-paced adventures and everyday school chaos.</p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="label-mono text-[9px] px-3 py-1.5 rounded-full border border-divider bg-noir-lowest text-zinc-300">SONIC</span>
+            <span class="label-mono text-[9px] px-3 py-1.5 rounded-full border border-divider bg-noir-lowest text-zinc-300">WIMPY KID</span>
+          </div>
+        </article>
+
+        <!-- Manga -->
+        <article class="group relative md:col-span-2 lg:col-span-6 min-h-[230px] rounded-lg border border-divider bg-noir-surface p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="w-10 h-10 rounded-full border border-divider-bright bg-noir-low flex items-center justify-center text-accent group-hover:border-accent transition-colors">
+              <i class="fa-solid fa-book text-sm"></i>
+            </span>
+            <span class="label-mono text-[10px] text-ink-faint">05 / 05</span>
+          </div>
+          <div class="mt-8">
+            <p class="label-mono text-[10px] text-accent mb-2">FAVOURITE MANGA</p>
+            <h3 class="font-display text-3xl font-extrabold uppercase tracking-tight text-white">NONE YET</h3>
+            <p class="text-sm text-zinc-400 mt-2 max-w-lg leading-relaxed">I don't even have manga — my shelf is all Sonic and Wimpy Kid for now.</p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="label-mono text-[9px] px-3 py-1.5 rounded-full border border-divider bg-noir-lowest text-zinc-300">MAYBE ONE DAY</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+    <!-- END: Favourites Section -->
+
+    <!-- BEGIN: Skills Section -->
+    <section class="py-20 lg:py-24 max-w-7xl mx-auto px-6 lg:px-12 border-b border-divider" data-purpose="skills">
+      <div class="flex items-end justify-between border-b border-divider-bright pb-6 mb-12">
+        <div>
+          <h2 class="label-mono text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 bg-accent inline-block"></span>
+            WHAT I WORK WITH
+          </h2>
+          <p class="text-sm text-zinc-500 mt-3">The three tools in my everyday toolkit.</p>
+        </div>
+        <span class="label-mono text-[10px] text-zinc-500 hidden sm:block">01 — 03</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Python -->
+        <article class="group relative overflow-hidden rounded-lg border border-divider bg-noir-surface p-7 min-h-[260px] transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="font-giant text-6xl text-divider-bright group-hover:text-accent/70 transition-colors leading-none">01</span>
+            <i class="fa-brands fa-python text-4xl text-zinc-500 group-hover:text-accent transition-colors duration-300"></i>
+          </div>
+          <div class="mt-10">
+            <h3 class="font-display text-2xl font-extrabold uppercase tracking-tight text-white">PYTHON</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Writing scripts, automating the boring stuff, and solving problems with clean logic.</p>
+          </div>
+          <div class="absolute bottom-6 left-7 label-mono text-[9px] text-ink-faint">LOGIC · AUTOMATION</div>
+        </article>
+
+        <!-- HTML -->
+        <article class="group relative overflow-hidden rounded-lg border border-divider bg-noir-surface p-7 min-h-[260px] transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="font-giant text-6xl text-divider-bright group-hover:text-accent/70 transition-colors leading-none">02</span>
+            <i class="fa-brands fa-html5 text-4xl text-zinc-500 group-hover:text-accent transition-colors duration-300"></i>
+          </div>
+          <div class="mt-10">
+            <h3 class="font-display text-2xl font-extrabold uppercase tracking-tight text-white">HTML</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Structuring pages properly so everything has a clear place and purpose.</p>
+          </div>
+          <div class="absolute bottom-6 left-7 label-mono text-[9px] text-ink-faint">STRUCTURE · SEMANTICS</div>
+        </article>
+
+        <!-- CSS -->
+        <article class="group relative overflow-hidden rounded-lg border border-divider bg-noir-surface p-7 min-h-[260px] transition-all duration-300 hover:-translate-y-1.5 hover:border-divider-bright hover:editorial-glow">
+          <div class="flex items-start justify-between">
+            <span class="font-giant text-6xl text-divider-bright group-hover:text-accent/70 transition-colors leading-none">03</span>
+            <i class="fa-brands fa-css3-alt text-4xl text-zinc-500 group-hover:text-accent transition-colors duration-300"></i>
+          </div>
+          <div class="mt-10">
+            <h3 class="font-display text-2xl font-extrabold uppercase tracking-tight text-white">CSS</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Styling layouts, making them responsive, and getting the small details right.</p>
+          </div>
+          <div class="absolute bottom-6 left-7 label-mono text-[9px] text-ink-faint">LAYOUT · RESPONSIVE</div>
+        </article>
+      </div>
+    </section>
+    <!-- END: Skills Section -->
+
+    <!-- BEGIN: Contact Section -->
+    <section class="py-20 lg:py-28 max-w-7xl mx-auto px-6 lg:px-12" data-purpose="contact" id="contact">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left: heading -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="font-script text-3xl sm:text-4xl text-accent">Say hello</div>
+          <div class="flex items-start gap-3">
+            <h2 class="font-giant text-6xl sm:text-7xl lg:text-[76px] tracking-tight leading-[0.88] text-white">
+              LET'S<br/>TALK
+            </h2>
+            <span class="text-accent text-2xl self-start mt-2">✦</span>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+            Want to chat? Message me on WhatsApp — it's the easiest way to reach me. Phone calls work too, but maybe ask first.
+          </p>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-divider bg-noir-surface label-mono text-[10px] text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-fav"></span>
+            WHATSAPP: YES
+          </div>
+        </div>
+
+        <!-- Middle: contact details -->
+        <div class="lg:col-span-3 space-y-4">
+          <!-- WhatsApp -->
+          <div class="rounded-lg border border-divider bg-noir-surface p-5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-lg bg-noir-low border border-divider flex items-center justify-center text-fav text-lg">
+                <i class="fa-brands fa-whatsapp"></i>
+              </span>
+              <div>
+                <p class="label-mono text-[10px] text-ink-faint">WHATSAPP</p>
+                <p class="label-mono text-[11px] text-white mt-1">YES — MESSAGE ME</p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-3 border-t border-divider pt-4">
+              <a class="text-sm font-semibold text-zinc-200 hover:text-white transition-colors" href="tel:01153302829">0115 330 2829</a>
+              <button id="copyNumber" type="button" class="label-mono text-[9px] px-3 py-1.5 rounded-full border border-divider bg-noir-lowest text-zinc-400 hover:border-accent hover:text-white transition-all">
+                COPY
+              </button>
+            </div>
+          </div>
+
+          <!-- Phone calls -->
+          <div class="rounded-lg border border-divider bg-noir-surface p-5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-lg bg-noir-low border border-divider flex items-center justify-center text-accent text-sm">
+                <i class="fa-solid fa-phone"></i>
+              </span>
+              <div>
+                <p class="label-mono text-[10px] text-ink-faint">PHONE CALLS</p>
+                <p class="label-mono text-[11px] text-white mt-1">MAYBE</p>
+              </div>
+            </div>
+            <p class="text-xs text-zinc-500 mt-4 border-t border-divider pt-4 leading-relaxed">WhatsApp first is preferred, but a call can work too.</p>
+          </div>
+        </div>
+
+        <!-- Right: chat mockup -->
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <div class="bg-noir-low border border-divider-bright rounded-t-xl p-3 shadow-2xl">
+              <div class="flex items-center gap-1.5 mb-3">
+                <div class="w-2 h-2 rounded-full bg-accent/70"></div>
+                <div class="w-2 h-2 rounded-full bg-yellow-600/70"></div>
+                <div class="w-2 h-2 rounded-full bg-fav/70"></div>
+              </div>
+              <div class="aspect-[4/3] rounded-md bg-[#0b0b0d] border border-divider p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-divider pb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-noir-high border border-divider flex items-center justify-center text-[9px] font-bold text-white">CG</span>
+                    <span class="label-mono text-[9px] text-zinc-300">CACTUS GUY</span>
+                  </div>
+                  <span class="flex items-center gap-1 label-mono text-[8px] text-fav"><span class="w-1.5 h-1.5 rounded-full bg-fav"></span>ONLINE</span>
+                </div>
+
+                <div class="space-y-2.5 py-2">
+                  <div class="max-w-[80%] rounded-md rounded-tl-none bg-noir-container border border-divider px-3 py-2 text-[11px] text-zinc-300 leading-snug">
+                    Hey! Is this the right place to say hi?
+                  </div>
+                  <div class="max-w-[80%] ml-auto rounded-md rounded-tr-none bg-[#1a2b20] border border-fav/20 px-3 py-2 text-[11px] text-zinc-200 leading-snug">
+                    Yep — WhatsApp is best. Calls maybe, but chat is easier.
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 border-t border-divider pt-2.5">
+                  <div class="flex-1 h-7 rounded-full bg-noir-low border border-divider flex items-center px-3 label-mono text-[8px] text-ink-faint">TYPE A MESSAGE...</div>
+                  <div class="w-7 h-7 rounded-full bg-fav/90 flex items-center justify-center text-noir-bg text-[10px]"><i class="fa-solid fa-paper-plane"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-noir-high h-2.5 w-[106%] -ml-[3%] rounded-b-md border-t border-divider-bright flex justify-center">
+              <div class="w-16 h-1 bg-noir-bg rounded-b"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- END: Contact Section -->
+
+  </main>
+
+  <!-- BEGIN: Site Footer -->
+  <footer class="border-t border-divider py-8 text-center text-xs text-zinc-600 tracking-wider">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p class="label-mono text-[10px]">© 2026 CACTUS GUY. ALL RIGHTS RESERVED.</p>
+      <p class="label-mono text-[10px] text-zinc-500">CRAFTED WITH PRECISION &amp; PASSION</p>
+    </div>
+  </footer>
+  <!-- END: Site Footer -->
+
+  <script data-purpose="smooth-interaction">
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('copyNumber');
+      if (btn) {
+        btn.addEventListener('click', async () => {
+          const number = '0115 330 2829';
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(number);
+            } else {
+              const input = document.createElement('textarea');
+              input.value = number;
+              input.style.position = 'fixed';
+              input.style.opacity = '0';
+              document.body.appendChild(input);
+              input.select();
+              document.execCommand('copy');
+              input.remove();
+            }
+            btn.textContent = 'COPIED!';
+          } catch (e) {
+            btn.textContent = 'SELECT & COPY';
+          }
+          setTimeout(() => { btn.textContent = 'COPY'; }, 1800);
+        });
+      }
+      console.log('%c Cactus Guy — Personal Profile ', 'background: #ef4444; color: #fff; font-weight: bold; padding: 4px 8px; border-radius: 4px;');
+    });
+  </script>
+
+</body>
+</html>
