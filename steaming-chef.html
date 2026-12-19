@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Steaming Chef — Fresh Sandwiches, Made for You</title>
+  <meta name="description" content="Steaming Chef — build your perfect sub. Fresh ingredients, bold flavor, and fast ordering."/>
+
+  <!-- Fonts from the Subway Fresh Order design system (vendored locally) -->
+  <link href="assets/vendor/fonts/fonts.css" rel="stylesheet"/>
+
+  <!-- Icons (vendored locally) -->
+  <link href="assets/vendor/fontawesome/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Tailwind CSS v3 (vendored locally so the site works offline) -->
+  <script src="assets/vendor/tailwind.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#FFF8F0',
+              low: '#FAF3E7',
+              container: '#F4EDE2',
+              high: '#EFE7DC',
+              highest: '#E9E1D7'
+            },
+            brand: {
+              DEFAULT: '#007A33',
+              deep: '#005E26',
+              forest: '#0A361B',
+              on: '#A1FFAD',
+              soft: '#497352',
+              pale: '#C7F6CD'
+            },
+            gold: {
+              DEFAULT: '#FDBB12',
+              deep: '#7B5900',
+              on: '#6C4D00',
+              light: '#FFD483'
+            },
+            ink: {
+              DEFAULT: '#1E1B15',
+              variant: '#3F4A3E'
+            },
+            line: {
+              DEFAULT: '#6F7A6D',
+              variant: '#BECABB'
+            },
+            danger: '#BA1A1A'
+          },
+          fontFamily: {
+            sans: ['Afacad Flux', 'system-ui', 'sans-serif'],
+            display: ['Sofia Sans Condensed', 'Impact', 'sans-serif'],
+            mono: ['Spline Sans Mono', 'monospace']
+          },
+          borderRadius: {
+            sm: '6px',
+            DEFAULT: '12px',
+            md: '12px',
+            lg: '16px',
+            xl: '20px',
+            full: '9999px'
+          },
+          boxShadow: {
+            card: '0 4px 16px rgba(30, 27, 21, 0.06)',
+            float: '0 8px 24px rgba(0, 94, 38, 0.18)',
+            sheet: '0 -12px 40px rgba(30, 27, 21, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #FFF8F0; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+
+    .clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      background-image:
+        radial-gradient(circle at 78% 42%, rgba(253, 187, 18, 0.12), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(161, 255, 173, 0.10), transparent 38%);
+    }
+
+    .press { transition: transform 120ms ease-out, background-color 120ms ease-out, box-shadow 120ms ease-out; }
+    .press:active { transform: scale(0.96); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sheet-in { animation: sheetIn 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, -14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-in { animation: toastIn 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .pop { animation: pop 320ms ease-out; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-ink antialiased selection:bg-gold selection:text-gold-on pb-24 lg:pb-0">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-line-variant/50 bg-cream/90 backdrop-blur-md">
+    <div class="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
+
+      <div class="flex items-center gap-3">
+        <button id="menuBtn" type="button" aria-label="Open menu"
+          class="press grid h-11 w-11 place-items-center rounded-lg bg-white shadow-card text-lg text-ink hover:text-brand">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <div class="leading-none">
+          <p class="mb-1 hidden text-[11px] font-semibold text-ink-variant sm:block"><span data-i18n="greeting">Hello, Sandwich Lover! </span><span>👋</span></p>
+          <a href="#top" class="flex items-center gap-1.5 font-display text-[26px] font-extrabold uppercase leading-none tracking-tight sm:text-[30px]">
+            <!-- steam mark -->
+            <svg viewBox="0 0 24 24" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path class="text-gold" d="M8 10c-1.5-2 1.5-3.5 0-5.5"/>
+              <path class="text-brand" d="M13 10c-1.5-2 1.5-3.5 0-5.5"/>
+              <path class="text-gold" d="M18 10c-1.5-2 1.5-3.5 0-5.5"/>
+            </svg>
+            <span class="text-gold">Steaming</span><span class="text-brand">Chef</span>
+          </a>
+          <p class="mt-1 hidden text-[11px] font-medium text-ink-variant sm:block" data-i18n="tagline">Eat Fresh. Live Fresh.</p>
+        </div>
+      </div>
+
+      <nav class="hidden items-center gap-7 text-sm font-semibold text-ink-variant lg:flex" aria-label="Main navigation">
+        <a href="#top" class="text-brand hover:text-brand-deep" data-i18n="navHome">Home</a>
+        <a href="#menu" class="hover:text-brand" data-i18n="navMenu">Menu</a>
+        <a href="#offers" class="hover:text-brand" data-i18n="navOffers">Offers</a>
+        <a href="#about" class="hover:text-brand" data-i18n="navAbout">About</a>
+        <a href="#support" class="hover:text-brand" data-i18n="navSupport">Support</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <div class="relative">
+          <button id="regionBtn" type="button" aria-label="Choose language and region" aria-expanded="false"
+            class="press flex h-11 items-center gap-1.5 rounded-lg bg-white px-3 shadow-card text-xs font-bold text-ink hover:text-brand">
+            <i class="fa-solid fa-globe text-brand" aria-hidden="true"></i>
+            <span id="regionLabel" class="hidden sm:inline">EN · USD</span>
+            <i class="fa-solid fa-chevron-down text-[9px] text-ink-variant" aria-hidden="true"></i>
+          </button>
+          <div id="regionMenu" class="absolute right-0 top-full z-50 mt-2 hidden w-72 rounded-lg bg-white p-2 shadow-float ring-1 ring-line-variant/40">
+            <p class="px-2 pb-1 pt-1 text-[10px] font-bold uppercase tracking-widest text-ink-variant" data-i18n="regionTitle">Language &amp; region</p>
+            <label class="sr-only" for="regionSearch" data-i18n="searchCountries">Search countries</label>
+            <input id="regionSearch" type="search" data-i18n="searchCountries" placeholder="Search countries..."
+              class="h-9 w-full rounded-md bg-cream-low px-3 text-xs outline-none focus:ring-1 focus:ring-brand"/>
+            <div id="regionOptions" class="no-scrollbar mt-1 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+        <button id="notifyBtn" type="button" aria-label="Notifications"
+          class="press relative grid h-11 w-11 place-items-center rounded-lg bg-white shadow-card text-ink hover:text-brand">
+          <i class="fa-regular fa-bell text-lg" aria-hidden="true"></i>
+          <span aria-hidden="true" class="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-white ring-2 ring-cream">3</span>
+        </button>
+        <button id="cartBtn" type="button" aria-label="Open bag"
+          class="press relative grid h-11 w-11 place-items-center rounded-lg bg-white shadow-card text-ink hover:text-brand">
+          <i class="fa-solid fa-bag-shopping text-lg" aria-hidden="true"></i>
+          <span id="cartCount" aria-hidden="true" class="absolute -right-1 -top-1 hidden h-5 w-5 place-items-center rounded-full bg-gold text-[10px] font-bold text-gold-on ring-2 ring-cream">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-[1200px] px-4 pb-16 sm:px-6">
+
+    <!-- ===================== SEARCH ===================== -->
+    <section class="mt-5 flex items-center gap-3" aria-label="Search sandwiches">
+      <label class="flex h-[52px] flex-1 items-center gap-3 rounded-full bg-white px-5 shadow-card ring-1 ring-line-variant/40 focus-within:ring-2 focus-within:ring-brand/60">
+        <i class="fa-solid fa-magnifying-glass text-base text-ink-variant" aria-hidden="true"></i>
+        <input id="searchInput" type="search" data-i18n="searchPlaceholder" placeholder="Search your favorite sandwich..."
+          class="w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-ink-variant" aria-label="Search your favorite sandwich"/>
+        <button id="clearSearch" type="button" aria-label="Clear search" class="hidden text-ink-variant hover:text-ink">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </label>
+      <button id="filterBtn" type="button" aria-label="Filter options"
+        class="press grid h-[52px] w-[52px] shrink-0 place-items-center rounded-lg bg-white shadow-card text-ink hover:text-brand">
+        <i class="fa-solid fa-sliders text-lg" aria-hidden="true"></i>
+      </button>
+    </section>
+
+    <!-- ===================== SEARCH RESULTS (own section) ===================== -->
+    <section id="searchSection" class="mt-5 hidden scroll-mt-24" aria-labelledby="searchResultsHeading" aria-live="polite">
+      <div class="rounded-xl bg-white p-4 shadow-card sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="searchResultsHeading" class="font-display text-2xl font-extrabold uppercase tracking-tight sm:text-3xl" data-i18n="searchResults">Search Results</h2>
+            <p class="mt-1 text-xs text-ink-variant"><span data-i18n="showing">Showing</span> <strong id="resultCount" class="font-mono text-brand-deep">0</strong> <span data-i18n="resultSuffix">results for</span> <strong id="resultTerm" class="text-ink"></strong></p>
+          </div>
+          <button id="resetSearch" type="button" class="press shrink-0 rounded-full bg-cream-low px-4 py-2 text-xs font-bold text-brand hover:bg-brand-pale/50" data-i18n="clearSearch">Clear search</button>
+        </div>
+        <div id="searchGrid" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <p id="searchEmpty" class="hidden mt-4 rounded-lg bg-cream-low p-6 text-center text-sm text-ink-variant" data-i18n="noMatches">No sandwiches match your search. Try another ingredient or category.</p>
+      </div>
+    </section>
+
+    <!-- ===================== HERO CAROUSEL ===================== -->
+    <section class="relative mt-5 overflow-hidden rounded-xl bg-brand-forest shadow-card hero-glow" aria-label="Featured offers">
+      <div class="relative min-h-[320px] sm:min-h-[360px] lg:min-h-[380px]">
+
+        <!-- Slide 1 -->
+        <article class="hero-slide absolute inset-0 z-10 flex flex-col justify-center px-6 py-7 sm:px-9 md:max-w-[62%]" data-slide="0">
+          <span class="mb-4 w-fit rounded-full bg-brand px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white" data-i18n="heroLimited">Limited Time</span>
+          <h1 class="font-display text-[38px] font-extrabold uppercase leading-[0.92] tracking-tight text-white sm:text-[52px] lg:text-[60px]">
+            <span data-i18n="heroBigFlavor">Big Flavor.</span><br/><span class="text-gold" data-i18n="heroFreshChoice">Fresh Choice.</span>
+          </h1>
+          <p class="mt-4 max-w-[330px] text-sm leading-relaxed text-white/75 sm:text-base" data-i18n="heroDesc1">
+            Made fresh. Made for you. Every single time.
+          </p>
+          <button type="button" data-order="signature" class="press mt-5 flex w-fit items-center gap-3 rounded-full bg-brand py-3 pl-5 pr-3 text-sm font-bold text-white shadow-float hover:bg-brand-deep">
+            <span data-i18n="orderNow">Order Now</span>
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-white/15"><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></span>
+          </button>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="hero-slide absolute inset-0 z-10 hidden flex-col justify-center px-6 py-7 sm:px-9 md:max-w-[62%]" data-slide="1">
+          <span class="mb-4 w-fit rounded-full bg-gold px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-gold-on" data-i18n="heroBuildEyebrow">Build Your Own</span>
+          <h2 class="font-display text-[38px] font-extrabold uppercase leading-[0.92] tracking-tight text-white sm:text-[52px] lg:text-[60px]">
+            <span data-i18n="heroBuildTitle1">Your Sub.</span><br/><span class="text-gold" data-i18n="heroBuildTitle2">Your Rules.</span>
+          </h2>
+          <p class="mt-4 max-w-[330px] text-sm leading-relaxed text-white/75 sm:text-base" data-i18n="heroBuildDesc">
+            Pick your bread, pile on the good stuff, and make it yours.
+          </p>
+          <button type="button" data-order="build" class="press mt-5 flex w-fit items-center gap-3 rounded-full bg-brand py-3 pl-5 pr-3 text-sm font-bold text-white shadow-float hover:bg-brand-deep">
+            <span data-i18n="buildASub">Build a Sub</span>
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-white/15"><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></span>
+          </button>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="hero-slide absolute inset-0 z-10 hidden flex-col justify-center px-6 py-7 sm:px-9 md:max-w-[62%]" data-slide="2">
+          <span class="mb-4 w-fit rounded-full bg-brand px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white" data-i18n="heroFreshEyebrow">Fresh Daily</span>
+          <h2 class="font-display text-[38px] font-extrabold uppercase leading-[0.92] tracking-tight text-white sm:text-[52px] lg:text-[60px]">
+            <span data-i18n="heroVeggieTitle1">Veggie Good.</span><br/><span class="text-gold" data-i18n="heroVeggieTitle2">All Green.</span>
+          </h2>
+          <p class="mt-4 max-w-[330px] text-sm leading-relaxed text-white/75 sm:text-base" data-i18n="heroVeggieDesc">
+            Crunchy, colorful, and packed with plants. Guilt-free and delicious.
+          </p>
+          <button type="button" data-order="veggie" class="press mt-5 flex w-fit items-center gap-3 rounded-full bg-brand py-3 pl-5 pr-3 text-sm font-bold text-white shadow-float hover:bg-brand-deep">
+            <span data-i18n="orderNow">Order Now</span>
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-white/15"><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></span>
+          </button>
+        </article>
+
+        <!-- Hero photography -->
+        <div class="pointer-events-none absolute bottom-0 right-0 h-[62%] w-[58%] sm:h-[72%] sm:w-[52%] md:h-full md:w-[42%]">
+          <img id="heroImage" src="assets/images/sub-hero.jpg"
+            alt="Freshly made sandwich loaded with vegetables and deli meats"
+            class="h-full w-full object-cover object-center md:object-[45%_center]"
+            onerror="this.style.display='none'"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-forest via-brand-forest/35 to-transparent md:via-brand-forest/10"></div>
+        </div>
+
+        <!-- Dots -->
+        <div class="absolute bottom-5 left-6 z-10 flex items-center gap-2 sm:left-9 md:bottom-7" role="group" aria-label="Featured offers">
+          <button type="button" class="dot h-2 w-2 rounded-full bg-white/40 transition-all" data-dot="0" aria-label="Show offer 1"></button>
+          <button type="button" class="dot h-2 w-2 rounded-full bg-white/40 transition-all" data-dot="1" aria-label="Show offer 2"></button>
+          <button type="button" class="dot h-2 w-2 rounded-full bg-white/40 transition-all" data-dot="2" aria-label="Show offer 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATEGORIES ===================== -->
+    <section class="mt-7" aria-label="Menu categories">
+      <div id="categoryStrip" class="no-scrollbar flex gap-3 overflow-x-auto pb-1 sm:gap-5"></div>
+    </section>
+
+    <!-- ===================== POPULAR SUBS ===================== -->
+    <section id="menu" class="mt-9 scroll-mt-24" aria-labelledby="popularHeading">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 id="popularHeading" class="font-display text-[28px] font-extrabold uppercase leading-none tracking-tight sm:text-[34px]" data-i18n="popularSubs">Popular Subs</h2>
+          <p class="mt-2 text-sm text-ink-variant" data-i18n="popularSubDesc">Fresh picks, made just the way you like them.</p>
+        </div>
+        <button id="viewAllBtn" type="button" class="press flex shrink-0 items-center gap-2 text-sm font-bold text-brand hover:text-brand-deep">
+          <span data-i18n="viewAll">View All</span> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="productGrid" class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <p id="emptyState" class="hidden mt-8 rounded-xl bg-cream-low p-8 text-center text-sm text-ink-variant" data-i18n="noMatches">
+        No sandwiches match your search. Try another ingredient or category.
+      </p>
+    </section>
+
+    <!-- ===================== OFFER BANNER ===================== -->
+    <section id="offers" class="mt-9 scroll-mt-24" aria-labelledby="offerHeading">
+      <div class="relative overflow-hidden rounded-xl bg-cream-low px-6 py-7 shadow-card sm:px-9">
+        <div class="relative z-10 max-w-[62%] sm:max-w-[55%]">
+          <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-soft" data-i18n="offerEyebrow">Exclusive Offer</span>
+          <h2 id="offerHeading" class="mt-2 font-display text-[28px] font-extrabold uppercase leading-[0.95] tracking-tight text-ink sm:text-[36px]" data-i18n="offerHeading">Up to 25% Off</h2>
+          <p class="mt-1 text-sm text-ink-variant" data-i18n="offerSub">On selected combos</p>
+          <button type="button" data-order="combo" class="press mt-4 flex items-center gap-3 rounded-full bg-brand py-2.5 pl-4 pr-2.5 text-sm font-bold text-white shadow-float hover:bg-brand-deep">
+            <span data-i18n="orderNow">Order Now</span>
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-white/15"><i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></span>
+          </button>
+        </div>
+
+        <div class="pointer-events-none absolute bottom-0 right-3 hidden h-[95%] w-[46%] sm:block">
+          <img src="assets/images/sub-grilled.jpg"
+            alt="Sandwich combo with a drink" class="h-full w-full object-cover" onerror="this.style.display='none'"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-cream-low via-cream-low/20 to-transparent"></div>
+        </div>
+
+        <div class="absolute right-5 top-1/2 grid h-20 w-20 -translate-y-1/2 place-items-center rounded-full bg-white text-center shadow-card ring-4 ring-gold/25 sm:right-8 sm:h-24 sm:w-24">
+          <span class="font-display text-2xl font-extrabold leading-none text-brand sm:text-3xl">25%</span>
+          <span class="font-mono text-[10px] font-bold uppercase text-gold-deep">Off</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT / VALUES ===================== -->
+    <section id="about" class="mt-12 scroll-mt-24" aria-labelledby="aboutHeading">
+      <h2 id="aboutHeading" class="font-display text-[28px] font-extrabold uppercase leading-none tracking-tight sm:text-[34px]" data-i18n="aboutHeading">Fresh By Design</h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <article class="rounded-lg bg-white p-5 shadow-card">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-pale text-brand-deep"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+          <h3 class="mt-4 text-base font-bold" data-i18n="val1Title">Made Fresh Daily</h3>
+          <p class="mt-1 text-sm text-ink-variant" data-i18n="val1Desc">Baked bread, crisp veggies, and ingredients prepped every morning.</p>
+        </article>
+        <article class="rounded-lg bg-white p-5 shadow-card">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-gold/25 text-gold-deep"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+          <h3 class="mt-4 text-base font-bold" data-i18n="val2Title">Ready in Minutes</h3>
+          <p class="mt-1 text-sm text-ink-variant" data-i18n="val2Desc">Order ahead and skip the line. Your sub is waiting when you arrive.</p>
+        </article>
+        <article class="rounded-lg bg-white p-5 shadow-card">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-pale text-brand-deep"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+          <h3 class="mt-4 text-base font-bold" data-i18n="val3Title">Built Your Way</h3>
+          <p class="mt-1 text-sm text-ink-variant" data-i18n="val3Desc">Every bread, spread, and topping is a choice. Nothing is one-size-fits-all.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== CUSTOMER SUPPORT ===================== -->
+    <section id="support" class="mt-12 scroll-mt-24" aria-labelledby="supportHeading">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 id="supportHeading" class="font-display text-[28px] font-extrabold uppercase leading-none tracking-tight sm:text-[34px]" data-i18n="supportHeading">Need a Hand?</h2>
+          <p class="mt-2 text-sm text-ink-variant" data-i18n="supportDesc">Questions about your order? Our team is happy to help.</p>
+        </div>
+        <button id="supportTopBtn" type="button" data-open-chat class="press hidden shrink-0 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-card hover:bg-brand-deep sm:flex">
+          <i class="fa-regular fa-comment-dots" aria-hidden="true"></i> <span data-i18n="chatWithUs">Chat with us</span>
+        </button>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <a href="tel:+18005550142" class="group rounded-lg bg-white p-5 shadow-card transition-shadow hover:shadow-float">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-pale text-brand-deep"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+          <h3 class="mt-4 text-base font-bold group-hover:text-brand" data-i18n="callTitle">Call our team</h3>
+          <p class="mt-1 text-sm text-ink-variant" data-i18n="callDesc">Every day, 8am – 10pm</p>
+          <p class="mt-3 font-mono text-xs font-bold text-brand">1 (800) 555-0142</p>
+        </a>
+        <a href="mailto:hello@steamingchef.example" class="group rounded-lg bg-white p-5 shadow-card transition-shadow hover:shadow-float">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-gold/25 text-gold-deep"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+          <h3 class="mt-4 text-base font-bold group-hover:text-brand" data-i18n="emailTitle">Send an email</h3>
+          <p class="mt-1 text-sm text-ink-variant" data-i18n="emailDesc">We reply within one business day</p>
+          <p class="mt-3 font-mono text-xs font-bold text-brand">hello@steamingchef.example</p>
+        </a>
+        <button type="button" data-open-chat class="group rounded-lg bg-white p-5 text-left shadow-card transition-shadow hover:shadow-float">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-pale text-brand-deep"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i></span>
+          <h3 class="mt-4 text-base font-bold group-hover:text-brand" data-i18n="chatTitle">Live chat</h3>
+          <p class="mt-1 text-sm text-ink-variant" data-i18n="chatDesc">Get answers in just a few minutes</p>
+          <span class="mt-3 inline-flex items-center gap-2 font-mono text-xs font-bold text-brand">
+            <span class="h-2 w-2 rounded-full bg-brand"></span> <span data-i18n="onlineNow">Online now</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="mt-5 rounded-xl bg-white p-5 shadow-card sm:p-6">
+        <h3 class="font-display text-xl font-extrabold uppercase tracking-tight" data-i18n="faqTitle">Frequently Asked Questions</h3>
+        <div class="mt-3 divide-y divide-line-variant/40">
+          <details class="group py-3">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold"><span data-i18n="faq1Q">How do I customize my sub?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron text-xs text-brand transition-transform" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-variant" data-i18n="faq1A">Tap any sandwich to choose your size, bread, and extra toppings. Your price updates as you build it.</p>
+          </details>
+          <details class="group py-3">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold"><span data-i18n="faq2Q">Can I order ahead and pick up?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron text-xs text-brand transition-transform" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-variant" data-i18n="faq2A">Yes! Add items to your bag, check out, and we'll have everything ready when you arrive.</p>
+          </details>
+          <details class="group py-3">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold"><span data-i18n="faq3Q">What are your opening hours?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron text-xs text-brand transition-transform" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-variant" data-i18n="faq3A">We're open seven days a week, from 8am to 10pm. Fresh bread is baked every morning.</p>
+          </details>
+          <details class="group py-3">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold"><span data-i18n="faq4Q">Do you offer delivery?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron text-xs text-brand transition-transform" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-variant" data-i18n="faq4A">Delivery is available on selected combos. Chat with us or call your local store for details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-line-variant/50 bg-cream-low">
+    <div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-3 px-6 py-8 text-center sm:flex-row sm:text-left">
+      <p class="font-mono text-[11px] uppercase tracking-wide text-ink-variant" data-i18n="copyright">© 2026 Steaming Chef. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="#support" class="text-xs font-bold text-ink-variant hover:text-brand" data-i18n="footerSupport">Customer Support</a>
+        <p class="font-display text-lg font-extrabold uppercase tracking-tight text-brand" data-i18n="tagline">Eat Fresh. Live Fresh.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== BOTTOM NAV (mobile) ===================== -->
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-line-variant/40 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-sheet backdrop-blur-md lg:hidden" aria-label="Bottom navigation">
+    <div class="mx-auto grid max-w-md grid-cols-5 items-end">
+      <button type="button" data-nav="top" class="nav-item flex flex-col items-center gap-1 py-1 text-[11px] font-bold text-brand">
+        <i class="fa-solid fa-house text-lg" aria-hidden="true"></i><span data-i18n="navHome">Home</span>
+      </button>
+      <button type="button" data-nav="menu" class="nav-item flex flex-col items-center gap-1 py-1 text-[11px] font-bold text-ink-variant">
+        <i class="fa-regular fa-grid-2 text-lg" aria-hidden="true"></i><span data-i18n="navMenu">Menu</span>
+      </button>
+      <button type="button" id="orderFab" class="press -mt-7 grid h-14 w-14 place-items-center rounded-full bg-brand text-white shadow-float" aria-label="Order now">
+        <i class="fa-solid fa-bag-shopping text-xl" aria-hidden="true"></i>
+      </button>
+      <button type="button" data-nav="offers" class="nav-item flex flex-col items-center gap-1 py-1 text-[11px] font-bold text-ink-variant">
+        <i class="fa-solid fa-tag text-lg" aria-hidden="true"></i><span data-i18n="navOffers">Offers</span>
+      </button>
+      <button type="button" data-nav="profile" class="nav-item flex flex-col items-center gap-1 py-1 text-[11px] font-bold text-ink-variant">
+        <i class="fa-regular fa-circle-user text-lg" aria-hidden="true"></i><span>Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== SIDE DRAWER ===================== -->
+  <div id="drawerOverlay" class="fixed inset-0 z-50 hidden bg-black/40" aria-hidden="true"></div>
+  <aside id="sideDrawer" class="fixed inset-y-0 left-0 z-50 w-[82%] max-w-sm -translate-x-full bg-white p-6 shadow-sheet transition-transform duration-[240ms] ease-out" aria-label="Navigation menu" aria-hidden="true" inert>
+    <div class="flex items-center justify-between">
+      <span class="font-display text-2xl font-extrabold uppercase tracking-tight"><span class="text-gold">Steaming</span> <span class="text-brand">Chef</span></span>
+      <button id="closeDrawer" type="button" aria-label="Close menu" class="press grid h-9 w-9 place-items-center rounded-full bg-cream-low"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <p class="mt-6 text-[11px] font-bold uppercase tracking-widest text-ink-variant">Discover</p>
+    <nav class="mt-3 flex flex-col gap-1">
+      <a href="#top" class="drawer-link rounded-lg px-4 py-3 font-semibold hover:bg-cream-low" data-i18n="navHome">Home</a>
+      <a href="#menu" class="drawer-link rounded-lg px-4 py-3 font-semibold hover:bg-cream-low" data-i18n="navMenu">Menu</a>
+      <a href="#offers" class="drawer-link rounded-lg px-4 py-3 font-semibold hover:bg-cream-low" data-i18n="navOffers">Offers</a>
+      <a href="#about" class="drawer-link rounded-lg px-4 py-3 font-semibold hover:bg-cream-low" data-i18n="drawerAbout">About us</a>
+      <a href="#support" class="drawer-link rounded-lg px-4 py-3 font-semibold hover:bg-cream-low" data-i18n="footerSupport">Customer support</a>
+    </nav>
+    <div class="mt-8 rounded-xl bg-brand-forest p-5 text-white">
+      <p class="font-display text-2xl font-extrabold uppercase leading-tight"><span data-i18n="drawerFresh">Fresh is</span><br/><span class="text-gold" data-i18n="drawerBetter">always better.</span></p>
+      <p class="mt-2 text-xs text-white/70" data-i18n="drawerOrderAhead">Order ahead and pick up in minutes.</p>
+    </div>
+  </aside>
+
+  <!-- ===================== CART DRAWER ===================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-black/40" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="fixed inset-y-0 right-0 z-50 flex w-[92%] max-w-md translate-x-full flex-col bg-white shadow-sheet transition-transform duration-[240ms] ease-out" aria-label="Your bag" aria-hidden="true" inert>
+    <div class="flex items-center justify-between border-b border-line-variant/50 px-6 py-5">
+      <div>
+        <h2 class="font-display text-2xl font-extrabold uppercase tracking-tight" data-i18n="yourBag">Your Bag</h2>
+        <p id="cartSubtitle" class="text-xs text-ink-variant">Your order is waiting</p>
+      </div>
+      <button id="closeCart" type="button" aria-label="Close bag" class="press grid h-9 w-9 place-items-center rounded-full bg-cream-low"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-5"></div>
+
+    <div class="border-t border-line-variant/50 px-6 py-5">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-ink-variant" data-i18n="subtotal">Subtotal</span>
+        <span id="cartTotal" class="font-mono text-lg font-bold text-ink">$0.00</span>
+      </div>
+      <p class="mt-1 text-xs text-ink-variant" data-i18n="taxesCalc">Taxes calculated at checkout</p>
+      <button id="checkoutBtn" type="button" class="press mt-4 w-full rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-float hover:bg-brand-deep">
+        <span data-i18n="checkout">Checkout</span> <i class="fa-solid fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== PRODUCT DETAIL / CUSTOMIZE ===================== -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/50 sm:items-center sm:p-4" aria-hidden="true" inert>
+    <div id="customModal" class="sheet-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-xl bg-white shadow-sheet sm:rounded-xl" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="relative h-52 overflow-hidden bg-cream-high sm:h-64">
+        <img id="modalImage" src="" alt="" class="h-full w-full object-cover" onerror="this.style.display='none'"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div>
+        <button id="closeModal" type="button" aria-label="Close" class="press absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/90 shadow-card"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-center gap-2">
+          <span id="modalBadge" class="rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-gold-on"></span>
+          <span id="modalRating" class="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold"></span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="modalTitle" class="font-display text-3xl font-extrabold uppercase leading-none tracking-tight sm:text-4xl"></h2>
+            <p id="modalDescription" class="mt-2 text-sm text-ink-variant"></p>
+          </div>
+          <span id="modalBasePrice" class="font-mono text-2xl font-bold text-brand"></span>
+        </div>
+
+        <div class="mt-5 rounded-lg bg-cream-low p-4">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-brand-soft" data-i18n="aboutThis">About this sandwich</p>
+          <p id="modalLongDesc" class="mt-2 text-sm leading-relaxed text-ink-variant"></p>
+        </div>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-lg border border-line-variant/50 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-ink-variant" data-i18n="whatsInside">What's inside</p>
+            <div id="modalIngredients" class="mt-2 flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="rounded-lg border border-line-variant/50 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-ink-variant"><span data-i18n="nutrition">Nutrition</span> (6&quot;)</p>
+            <div id="modalNutrition" class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[11px] text-ink-variant"></div>
+          </div>
+        </div>
+
+        <fieldset class="mt-6">
+          <legend class="mb-2 text-[11px] font-bold uppercase tracking-widest text-ink-variant" data-i18n="chooseSize">Choose your size</legend>
+          <div id="sizeOptions" class="grid grid-cols-2 gap-2"></div>
+        </fieldset>
+
+        <fieldset class="mt-5">
+          <legend class="mb-2 text-[11px] font-bold uppercase tracking-widest text-ink-variant" data-i18n="pickBread">Pick your bread</legend>
+          <div id="breadOptions" class="flex flex-wrap gap-2"></div>
+        </fieldset>
+
+        <fieldset class="mt-5">
+          <legend class="mb-2 text-[11px] font-bold uppercase tracking-widest text-ink-variant" data-i18n="makeItYours">Make it yours</legend>
+          <div id="extraOptions" class="grid gap-2 sm:grid-cols-2"></div>
+        </fieldset>
+
+        <button id="addToBagBtn" type="button" class="press mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-float hover:bg-brand-deep">
+          <span data-i18n="addToBag">Add to Bag</span> <span id="modalTotal" class="font-mono">$0.00</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FLOATING SUPPORT BUTTON ===================== -->
+  <button id="helpFab" type="button"
+    class="press fixed bottom-20 right-4 z-30 flex items-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-bold text-white shadow-float hover:bg-brand-deep lg:bottom-6 lg:right-6">
+    <i class="fa-regular fa-comment-dots text-lg" aria-hidden="true"></i>
+    <span data-i18n="needHelp">Need help?</span>
+  </button>
+
+  <!-- ===================== SUPPORT / CHAT DRAWER ===================== -->
+  <div id="supportOverlay" class="fixed inset-0 z-50 hidden bg-black/40" aria-hidden="true"></div>
+  <aside id="supportDrawer" class="fixed inset-y-0 right-0 z-50 flex w-[92%] max-w-md translate-x-full flex-col bg-white shadow-sheet transition-transform duration-[240ms] ease-out" aria-label="Customer support chat" aria-hidden="true" inert>
+    <div class="flex items-center justify-between border-b border-line-variant/50 px-6 py-5">
+      <div class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-pale text-brand-deep"><i class="fa-regular fa-comment-dots text-lg" aria-hidden="true"></i></span>
+        <div>
+          <h2 class="font-display text-2xl font-extrabold uppercase leading-none tracking-tight" data-i18n="supportTitle">Support</h2>
+          <p class="mt-1 flex items-center gap-1.5 text-xs text-ink-variant"><span class="h-2 w-2 rounded-full bg-brand"></span> <span data-i18n="supportOnline">We're online</span></p>
+        </div>
+      </div>
+      <button id="closeSupport" type="button" aria-label="Close support" class="press grid h-9 w-9 place-items-center rounded-full bg-cream-low"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+
+    <div id="chatLog" class="flex-1 space-y-3 overflow-y-auto px-6 py-5">
+      <div class="max-w-[85%] rounded-lg rounded-tl-none bg-cream-low px-4 py-3 text-sm leading-relaxed" data-i18n="chatWelcome">Hi there! Welcome to Steaming Chef support. How can we help today?</div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" data-chat-prompt="customize" class="rounded-full border border-line-variant/60 px-3 py-1.5 text-xs font-semibold text-brand hover:bg-brand-pale/40" data-i18n="chatPrompt1">Customize a sub</button>
+        <button type="button" data-chat-prompt="track" class="rounded-full border border-line-variant/60 px-3 py-1.5 text-xs font-semibold text-brand hover:bg-brand-pale/40" data-i18n="chatPrompt2">Track my order</button>
+        <button type="button" data-chat-prompt="deliveryinfo" class="rounded-full border border-line-variant/60 px-3 py-1.5 text-xs font-semibold text-brand hover:bg-brand-pale/40" data-i18n="chatPrompt3">Delivery info</button>
+      </div>
+    </div>
+
+    <div class="border-t border-line-variant/50 p-4">
+      <form id="chatForm" class="flex items-center gap-2">
+        <label class="sr-only" for="chatInput" data-i18n="typeMessage">Type your message</label>
+        <input id="chatInput" type="text" autocomplete="off" data-i18n="typeMessage" placeholder="Type your message..."
+          class="h-11 flex-1 rounded-full bg-cream-low px-4 text-sm outline-none ring-1 ring-line-variant/50 focus:ring-2 focus:ring-brand"/>
+        <button type="submit" aria-label="Send message" class="press grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand text-white shadow-card">
+          <i class="fa-solid fa-paper-plane text-sm" aria-hidden="true"></i>
+        </button>
+      </form>
+      <div class="mt-3 flex items-center justify-center gap-4 text-[11px] font-semibold text-ink-variant">
+        <a href="tel:+18005550142" class="hover:text-brand"><i class="fa-solid fa-phone mr-1" aria-hidden="true"></i><span data-i18n="callLink">Call</span></a>
+        <a href="mailto:hello@steamingchef.example" class="hover:text-brand"><i class="fa-regular fa-envelope mr-1" aria-hidden="true"></i><span data-i18n="emailLink">Email</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== CHECKOUT ===================== -->
+  <div id="checkoutOverlay" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/50 sm:p-4" aria-hidden="true" inert>
+    <div class="sheet-in flex max-h-[94vh] w-full max-w-lg flex-col overflow-hidden bg-white shadow-sheet sm:rounded-xl" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="flex items-center justify-between border-b border-line-variant/50 px-6 py-4">
+        <div>
+          <h2 id="checkoutTitle" class="font-display text-2xl font-extrabold uppercase tracking-tight" data-i18n="checkoutTitle">Checkout</h2>
+          <p id="checkoutStepLabel" class="text-xs text-ink-variant">Step 1 of 3 - Your details</p>
+        </div>
+        <button id="closeCheckout" type="button" aria-label="Close checkout" class="press grid h-10 w-10 place-items-center rounded-full bg-cream-low"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="overflow-y-auto px-6 py-5">
+
+        <!-- Step 1: details -->
+        <section id="checkoutStepDetails">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-ink-variant" data-i18n="howOrder">How would you like your order?</p>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <button type="button" data-fulfillment="pickup" class="checkout-choice press rounded-lg border border-brand bg-brand-pale/40 p-3 text-left text-sm font-bold text-brand-deep">
+              <i class="fa-solid fa-store mr-1.5" aria-hidden="true"></i> <span data-i18n="pickup">Pickup</span>
+              <span class="mt-1 block text-[11px] font-normal text-ink-variant" data-i18n="pickupDesc">Ready in 10 minutes</span>
+            </button>
+            <button type="button" data-fulfillment="delivery" class="checkout-choice press rounded-lg border border-line-variant/60 p-3 text-left text-sm font-bold text-ink-variant">
+              <i class="fa-solid fa-motorcycle mr-1.5" aria-hidden="true"></i> <span data-i18n="delivery">Delivery</span>
+              <span class="mt-1 block text-[11px] font-normal text-ink-variant" data-i18n="deliveryDesc">To your door in 25 minutes</span>
+            </button>
+          </div>
+
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <label class="block text-xs font-bold text-ink-variant"><span data-i18n="yourName">Your name</span>
+              <input id="checkoutName" type="text" autocomplete="name" placeholder="Alex Morgan" class="mt-1 h-11 w-full rounded-lg border border-line-variant/60 px-3 text-sm font-normal text-ink outline-none focus:border-brand"/>
+            </label>
+            <label class="block text-xs font-bold text-ink-variant"><span data-i18n="phoneNumber">Phone number</span>
+              <input id="checkoutPhone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" class="mt-1 h-11 w-full rounded-lg border border-line-variant/60 px-3 text-sm font-normal text-ink outline-none focus:border-brand"/>
+            </label>
+          </div>
+          <label class="mt-3 block text-xs font-bold text-ink-variant"><span data-i18n="emailAddress">Email address</span>
+            <input id="checkoutEmail" type="email" autocomplete="email" placeholder="you@example.com" class="mt-1 h-11 w-full rounded-lg border border-line-variant/60 px-3 text-sm font-normal text-ink outline-none focus:border-brand"/>
+          </label>
+          <div id="addressField" class="mt-3 hidden">
+            <label class="block text-xs font-bold text-ink-variant"><span data-i18n="deliveryAddress">Delivery address</span>
+              <input id="checkoutAddress" type="text" autocomplete="street-address" placeholder="123 Fresh Street, Apt 4" class="mt-1 h-11 w-full rounded-lg border border-line-variant/60 px-3 text-sm font-normal text-ink outline-none focus:border-brand"/>
+            </label>
+          </div>
+
+          <p id="checkoutError" class="mt-3 hidden rounded-lg bg-danger/10 px-3 py-2 text-xs font-semibold text-danger"></p>
+          <button id="toPaymentBtn" type="button" class="press mt-6 w-full rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-float hover:bg-brand-deep"><span data-i18n="continuePayment">Continue to payment</span> <i class="fa-solid fa-arrow-right ml-1 text-xs" aria-hidden="true"></i></button>
+        </section>
+
+        <!-- Step 2: payment -->
+        <section id="checkoutStepPayment" class="hidden">
+          <div id="checkoutSummary" class="rounded-lg bg-cream-low p-4"></div>
+          <div class="mt-4 space-y-1.5 border-t border-line-variant/50 pt-4 text-sm">
+            <div class="flex justify-between text-ink-variant"><span data-i18n="subtotal">Subtotal</span><span id="checkoutSubtotal" class="font-mono"></span></div>
+            <div class="flex justify-between text-ink-variant"><span data-i18n="taxLabel">Tax (8%)</span><span id="checkoutTax" class="font-mono"></span></div>
+            <div class="flex justify-between pt-2 text-base font-bold text-ink"><span data-i18n="totalLabel">Total</span><span id="checkoutGrandTotal" class="font-mono text-brand"></span></div>
+          </div>
+
+          <p class="mt-5 text-[11px] font-bold uppercase tracking-widest text-ink-variant" data-i18n="paymentMethod">Payment method</p>
+          <div class="mt-2 grid gap-2">
+            <button type="button" data-payment="card" class="checkout-pay press flex items-center justify-between rounded-lg border border-brand bg-brand-pale/40 px-4 py-3 text-left text-sm font-bold text-brand-deep">
+              <span><i class="fa-regular fa-credit-card mr-2" aria-hidden="true"></i><span data-i18n="cardEnding">Card ending in 4242</span></span><i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-payment="cash" class="checkout-pay press flex items-center justify-between rounded-lg border border-line-variant/60 px-4 py-3 text-left text-sm font-bold text-ink-variant">
+              <span><i class="fa-solid fa-money-bill mr-2" aria-hidden="true"></i><span data-i18n="cashPickup">Cash on pickup</span></span><i class="fa-regular fa-circle" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-payment="wallet" class="checkout-pay press flex items-center justify-between rounded-lg border border-line-variant/60 px-4 py-3 text-left text-sm font-bold text-ink-variant">
+              <span><i class="fa-solid fa-wallet mr-2" aria-hidden="true"></i><span data-i18n="digitalWallet">Digital wallet</span></span><i class="fa-regular fa-circle" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="mt-6 flex gap-2">
+            <button id="backToDetailsBtn" type="button" class="press rounded-full bg-cream-low px-5 py-3.5 text-sm font-bold text-ink-variant" data-i18n="back">Back</button>
+            <button id="placeOrderBtn" type="button" class="press flex-1 rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-float hover:bg-brand-deep"><span data-i18n="placeOrder">Place order</span> <span id="placeOrderTotal" class="font-mono"></span></button>
+          </div>
+        </section>
+
+        <!-- Step 3: confirmation -->
+        <section id="checkoutStepDone" class="hidden py-4 text-center">
+          <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-brand-pale text-3xl text-brand"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+          <h3 class="mt-5 font-display text-3xl font-extrabold uppercase tracking-tight" data-i18n="orderPlaced">Order Placed!</h3>
+          <p class="mt-2 text-sm text-ink-variant"><span data-i18n="thanksPrefix">Thanks,</span> <span id="confirmName" class="font-bold text-ink"></span><span data-i18n="thanksSuffix">. Your food is being made fresh.</span></p>
+          <div class="mt-6 rounded-xl bg-cream-low p-5 text-left">
+            <div class="flex justify-between text-xs text-ink-variant"><span data-i18n="orderNumber">Order number</span><span id="confirmNumber" class="font-mono font-bold text-brand"></span></div>
+            <div class="mt-3 flex justify-between text-xs text-ink-variant"><span data-i18n="estimatedTime">Estimated time</span><span id="confirmEta" class="font-mono font-bold text-ink"></span></div>
+            <div class="mt-3 flex justify-between text-xs text-ink-variant"><span data-i18n="orderType">Order type</span><span id="confirmType" class="font-bold text-ink"></span></div>
+            <div class="mt-3 flex justify-between border-t border-line-variant/50 pt-3 text-sm font-bold"><span data-i18n="totalPaid">Total paid</span><span id="confirmTotal" class="font-mono text-brand"></span></div>
+          </div>
+          <button id="finishOrderBtn" type="button" class="press mt-6 w-full rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-float hover:bg-brand-deep" data-i18n="backToMenu">Back to menu</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="pointer-events-none fixed left-1/2 top-20 z-[60] hidden -translate-x-1/2 items-center gap-2 rounded-full bg-brand-forest px-5 py-3 text-sm font-semibold text-white shadow-float" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check text-brand-pale" aria-hidden="true"></i><span id="toastText">Added to bag</span>
+  </div>
+
+  <script src="assets/data/regions.js"></script>
+  <script src="assets/data/translations.js"></script>
+  <script>
+    // ------------------------------------------------------------------
+    // Data
+    // ------------------------------------------------------------------
+    const IMG = {
+      italian: 'assets/images/sub-hero.jpg',
+      chicken: 'assets/images/sub-caprese.jpg',
+      veggie:  'assets/images/salad-grain.jpg',
+      turkey:  'assets/images/sub-grilled.jpg',
+      spicy:   'assets/images/sub-hero.jpg',
+      meatball:'assets/images/sub-caprese.jpg',
+      wrap:    'assets/images/wrap.jpg',
+      salad:   'assets/images/salad-color.jpg',
+      drink:   'assets/images/drink.jpg',
+      cookie:  'assets/images/cookies.jpg',
+      sides:   'assets/images/fries.jpg'
+    };
+
+    const categories = [
+      { id: 'all', key: 'catAll', image: IMG.italian },
+      { id: 'subs', key: 'catSubs', image: IMG.turkey },
+      { id: 'wraps', key: 'catWraps', image: IMG.wrap },
+      { id: 'salads', key: 'catSalads', image: IMG.salad },
+      { id: 'drinks', key: 'catDrinks', image: IMG.drink },
+      { id: 'cookies', key: 'catCookies', image: IMG.cookie },
+      { id: 'sides', key: 'catSides', image: IMG.sides }
+    ];
+
+    const products = [
+      {
+        id: 'italian', name: 'Italian B.M.T.®', category: 'subs', badge: 'BESTSELLER', badgeStyle: 'green', image: IMG.italian,
+        description: 'Genoa salami, spicy pepperoni, Black Forest ham & cheese',
+        longDescription: 'Our most-loved sub, stacked with Genoa salami, spicy pepperoni and Black Forest ham, then finished with melty cheese and crisp vegetables. Toasted on fresh-baked Italian bread and dressed with your choice of sauce — it is a classic for a reason.',
+        ingredients: ['Genoa salami', 'Spicy pepperoni', 'Black Forest ham', 'Provolone cheese', 'Lettuce', 'Tomato', 'Onion', 'Olive oil & vinegar'],
+        nutrition: { calories: 410, protein: '21g', carbs: '38g', fat: '19g' }, rating: 4.8, reviews: '12.5K+', price: 7.49
+      },
+      {
+        id: 'chicken', name: 'Chicken Teriyaki', category: 'subs', badge: 'POPULAR', badgeStyle: 'gold', image: IMG.chicken,
+        description: 'Grilled chicken, teriyaki sauce, lettuce, tomatoes, onions & cheese',
+        longDescription: 'Tender grilled chicken breast glazed in our sweet-savory teriyaki sauce, layered with lettuce, tomatoes, onions and melted cheese. A satisfying, protein-packed favorite that tastes like it came straight off the grill.',
+        ingredients: ['Grilled chicken breast', 'Teriyaki glaze', 'Lettuce', 'Tomato', 'Red onion', 'Melty cheese', 'Toasted Italian bread'],
+        nutrition: { calories: 380, protein: '29g', carbs: '42g', fat: '11g' }, rating: 4.7, reviews: '8.7K+', price: 6.99
+      },
+      {
+        id: 'veggie', name: 'Veggie Delite®', category: 'subs', badge: 'LOW CAL', badgeStyle: 'green', image: IMG.veggie,
+        description: 'Fresh lettuce, tomatoes, cucumbers, green peppers, onions & olives',
+        longDescription: 'A garden of crunch in every bite. Fresh lettuce, tomatoes, cucumbers, green peppers, onions and olives piled high on your choice of bread. Light, bright, and full of flavor — proof that vegetables can be the main event.',
+        ingredients: ['Romaine lettuce', 'Tomato', 'Cucumber', 'Green pepper', 'Red onion', 'Black olives', 'Fresh-baked bread'],
+        nutrition: { calories: 230, protein: '9g', carbs: '37g', fat: '5g' }, rating: 4.6, reviews: '6.3K+', price: 5.99
+      },
+      {
+        id: 'turkey', name: 'Turkey Breast', category: 'subs', badge: 'FAVORITE', badgeStyle: 'soft', image: IMG.turkey,
+        description: 'Tender turkey breast with crisp lettuce and tomato',
+        longDescription: 'Slow-roasted, thin-sliced turkey breast with a delicate, savory flavor. We pair it with crisp lettuce, ripe tomato and your favorite sauce for a clean, classic sub that never disappoints.',
+        ingredients: ['Roasted turkey breast', 'Lettuce', 'Tomato', 'Cucumber', 'Mustard or mayo', 'Fresh-baked bread'],
+        nutrition: { calories: 290, protein: '26g', carbs: '36g', fat: '7g' }, rating: 4.9, reviews: '9.1K+', price: 7.29
+      },
+      {
+        id: 'spicy', name: 'Spicy Italian', category: 'subs', badge: 'SPICY', badgeStyle: 'gold', image: IMG.spicy,
+        description: 'Pepperoni, salami, provolone, banana peppers & spicy mustard',
+        longDescription: 'For people who like a little heat. Pepperoni and salami are layered with provolone, tangy banana peppers and spicy mustard, then toasted until the cheese melts. Bold, salty and wonderfully messy.',
+        ingredients: ['Pepperoni', 'Genoa salami', 'Provolone cheese', 'Banana peppers', 'Spicy mustard', 'Lettuce & tomato'],
+        nutrition: { calories: 460, protein: '22g', carbs: '37g', fat: '24g' }, rating: 4.7, reviews: '5.4K+', price: 7.79
+      },
+      {
+        id: 'meatball', name: 'Meatball Marinara', category: 'subs', badge: 'CLASSIC', badgeStyle: 'soft', image: IMG.meatball,
+        description: 'Juicy meatballs in marinara with melted cheese',
+        longDescription: 'Juicy, seasoned meatballs simmered in a rich tomato marinara and tucked into a warm sub roll with melted cheese. It is hearty, comforting, and the perfect choice when you want something truly filling.',
+        ingredients: ['Beef & pork meatballs', 'Tomato marinara', 'Melted provolone', 'Italian bread', 'Parmesan sprinkle'],
+        nutrition: { calories: 520, protein: '27g', carbs: '48g', fat: '24g' }, rating: 4.6, reviews: '7.2K+', price: 7.49
+      },
+      {
+        id: 'wrap1', name: 'Chicken Caesar Wrap', category: 'wraps', badge: 'POPULAR', badgeStyle: 'gold', image: IMG.wrap,
+        description: 'Grilled chicken, romaine, parmesan & creamy Caesar dressing',
+        longDescription: 'All the goodness of a Caesar salad, rolled up. Grilled chicken, crisp romaine, shaved parmesan and creamy Caesar dressing are wrapped in a soft flour tortilla for a portable lunch with serious flavor.',
+        ingredients: ['Grilled chicken', 'Romaine lettuce', 'Parmesan', 'Caesar dressing', 'Flour tortilla', 'Black pepper'],
+        nutrition: { calories: 440, protein: '30g', carbs: '35g', fat: '20g' }, rating: 4.7, reviews: '3.8K+', price: 7.99
+      },
+      {
+        id: 'wrap2', name: 'Spicy Veggie Wrap', category: 'wraps', badge: 'LOW CAL', badgeStyle: 'green', image: IMG.salad,
+        description: 'Crisp veggies, hummus and a kick of chipotle sauce',
+        longDescription: 'Crunchy seasonal vegetables, creamy hummus and a smoky chipotle kick, all wrapped in a warm tortilla. Fresh, colorful and satisfying without weighing you down.',
+        ingredients: ['Hummus', 'Cucumber', 'Carrot', 'Red cabbage', 'Lettuce', 'Chipotle sauce', 'Flour tortilla'],
+        nutrition: { calories: 330, protein: '11g', carbs: '45g', fat: '12g' }, rating: 4.5, reviews: '2.1K+', price: 6.49
+      },
+      {
+        id: 'salad1', name: 'Garden Fresh Salad', category: 'salads', badge: 'LOW CAL', badgeStyle: 'green', image: IMG.salad,
+        description: 'A colorful bowl of greens, tomatoes, cucumbers & olives',
+        longDescription: 'A vibrant bowl of fresh greens, cherry tomatoes, cucumbers, chickpeas and olives, tossed with a light vinaigrette. Bright, crunchy and full of wholesome ingredients.',
+        ingredients: ['Mixed greens', 'Cherry tomato', 'Cucumber', 'Chickpeas', 'Black olives', 'Lemon vinaigrette'],
+        nutrition: { calories: 210, protein: '8g', carbs: '24g', fat: '9g' }, rating: 4.6, reviews: '4.2K+', price: 6.99
+      },
+      {
+        id: 'drink1', name: 'Fresh Lemonade', category: 'drinks', badge: 'COLD', badgeStyle: 'soft', image: IMG.drink,
+        description: 'Real lemons, lightly sweetened and served ice cold',
+        longDescription: 'Made from real squeezed lemons, lightly sweetened and served over ice. The perfect bright, refreshing partner to any sandwich.',
+        ingredients: ['Fresh lemon juice', 'Cane sugar', 'Filtered water', 'Ice', 'Lemon slice'],
+        nutrition: { calories: 120, protein: '0g', carbs: '30g', fat: '0g' }, rating: 4.8, reviews: '2.7K+', price: 2.49
+      },
+      {
+        id: 'cookie1', name: 'Chocolate Chip Cookie', category: 'cookies', badge: 'BAKED FRESH', badgeStyle: 'gold', image: IMG.cookie,
+        description: 'Soft-baked with gooey chocolate chips in every bite',
+        longDescription: 'Baked fresh every morning with a soft center, crisp edges and generous pools of chocolate. The ideal sweet finish to your meal.',
+        ingredients: ['Wheat flour', 'Butter', 'Brown sugar', 'Chocolate chips', 'Egg', 'Vanilla'],
+        nutrition: { calories: 260, protein: '3g', carbs: '34g', fat: '13g' }, rating: 4.9, reviews: '11.3K+', price: 1.99
+      },
+      {
+        id: 'side1', name: 'Crispy Side Fries', category: 'sides', badge: 'SHAREABLE', badgeStyle: 'green', image: IMG.sides,
+        description: 'Golden, salted and perfect for dipping',
+        longDescription: 'Golden, crispy fries with a fluffy center, lightly salted and served hot. Great on their own or shared with your table.',
+        ingredients: ['Potatoes', 'Sunflower oil', 'Sea salt', 'Parsley', 'Parmesan'],
+        nutrition: { calories: 320, protein: '4g', carbs: '41g', fat: '15g' }, rating: 4.5, reviews: '3.3K+', price: 3.29
+      }
+    ];
+
+    const heroSlides = [
+      { image: IMG.italian, alt: 'Loaded Italian sub sandwich' },
+      { image: IMG.chicken, alt: 'Grilled chicken sub sandwich' },
+      { image: IMG.veggie, alt: 'Fresh vegetable sub sandwich' }
+    ];
+
+    const extras = [
+      { id: 'avocado', key: 'extraAvocado', price: 0.75 },
+      { id: 'bacon', key: 'extraBacon', price: 1.00 },
+      { id: 'cheese', key: 'extraCheese', price: 0.50 },
+      { id: 'peppers', key: 'extraPeppers', price: 0.25 }
+    ];
+
+    const sizes = [
+      { id: '6', key: 'size6', delta: 0 },
+      { id: '12', key: 'size12', delta: 2.50 }
+    ];
+
+    const breads = [
+      { id: 'italian', key: 'breadItalian' },
+      { id: 'wheat', key: 'breadWheat' },
+      { id: 'flatbread', key: 'breadFlatbread' },
+      { id: 'lettuce', key: 'breadLettuce' }
+    ];
+
+    // ------------------------------------------------------------------
+    // Regions, currencies and translations
+    // ------------------------------------------------------------------
+    const REGIONS = {};
+    (window.REGION_DATA || []).forEach(([name, code, currency, locale, fallback, rate, flag]) => {
+      REGIONS[code] = { name, code, currency, locale, lang: locale, fallback, rate, flag, short: code + ' · ' + currency };
+    });
+    // Sorted alphabetically by country name
+    const regionList = Object.values(REGIONS).sort((a, b) => a.name.localeCompare(b.name));
+
+    function safeLocale(locale) {
+      try { new Intl.NumberFormat(locale); return locale; }
+      catch (e) { return 'en-US'; }
+    }
+
+    const translations = {
+      'en-US': {
+        greeting: 'Hello, Sandwich Lover! ', tagline: 'Eat Fresh. Live Fresh.',
+        navHome: 'Home', navMenu: 'Menu', navOffers: 'Offers', navAbout: 'About', navSupport: 'Support',
+        searchPlaceholder: 'Search your favorite sandwich...', regionTitle: 'Language & region',
+        searchResults: 'Search Results', showing: 'Showing', resultSuffix: 'results for', clearSearch: 'Clear search',
+        noMatches: 'No sandwiches match your search. Try another ingredient or category.',
+        popularSubs: 'Popular Subs', popularSubDesc: 'Fresh picks, made just the way you like them.', viewAll: 'View All',
+        offerEyebrow: 'Exclusive Offer', offerHeading: 'Up to 25% Off', offerSub: 'On selected combos', orderNow: 'Order Now',
+        aboutHeading: 'Fresh By Design',
+        supportHeading: 'Need a Hand?', supportDesc: 'Questions about your order? Our team is happy to help.',
+        callTitle: 'Call our team', callDesc: 'Every day, 8am – 10pm', emailTitle: 'Send an email', emailDesc: 'We reply within one business day',
+        chatTitle: 'Live chat', chatDesc: 'Get answers in just a few minutes', onlineNow: 'Online now', faqTitle: 'Frequently Asked Questions',
+        needHelp: 'Need help?', yourBag: 'Your Bag', emptyBag: 'Your bag is empty', emptyBagDesc: 'Add a sandwich to get started.',
+        subtotal: 'Subtotal', taxesCalc: 'Taxes calculated at checkout', checkout: 'Checkout',
+        viewDetails: 'View details', addToBag: 'Add to Bag', aboutThis: 'About this sandwich', whatsInside: "What's inside",
+        nutrition: 'Nutrition', chooseSize: 'Choose your size', pickBread: 'Pick your bread', makeItYours: 'Make it yours',
+        included: 'Included', footerSupport: 'Customer Support'
+      },
+      'es-ES': {
+        greeting: '¡Hola, amante de los sándwiches! ', tagline: 'Come fresco. Vive fresco.',
+        navHome: 'Inicio', navMenu: 'Menú', navOffers: 'Ofertas', navAbout: 'Nosotros', navSupport: 'Ayuda',
+        searchPlaceholder: 'Busca tu sándwich favorito...', regionTitle: 'Idioma y región',
+        searchResults: 'Resultados de búsqueda', showing: 'Mostrando', resultSuffix: 'resultados para', clearSearch: 'Borrar búsqueda',
+        noMatches: 'No hay sándwiches que coincidan. Prueba con otro ingrediente o categoría.',
+        popularSubs: 'Subs populares', popularSubDesc: 'Favoritos frescos, hechos a tu gusto.', viewAll: 'Ver todo',
+        offerEyebrow: 'Oferta exclusiva', offerHeading: 'Hasta 25% de descuento', offerSub: 'En combos seleccionados', orderNow: 'Pedir ahora',
+        aboutHeading: 'Fresco por diseño',
+        supportHeading: '¿Necesitas ayuda?', supportDesc: '¿Dudas sobre tu pedido? Nuestro equipo te ayudará.',
+        callTitle: 'Llámanos', callDesc: 'Todos los días, 8:00 – 22:00', emailTitle: 'Envíanos un correo', emailDesc: 'Respondemos en un día laborable',
+        chatTitle: 'Chat en vivo', chatDesc: 'Respuestas en unos minutos', onlineNow: 'En línea', faqTitle: 'Preguntas frecuentes',
+        needHelp: '¿Ayuda?', yourBag: 'Tu bolsa', emptyBag: 'Tu bolsa está vacía', emptyBagDesc: 'Añade un sándwich para empezar.',
+        subtotal: 'Subtotal', taxesCalc: 'Impuestos calculados al pagar', checkout: 'Pagar',
+        viewDetails: 'Ver detalles', addToBag: 'Añadir a la bolsa', aboutThis: 'Sobre este sándwich', whatsInside: 'Qué incluye',
+        nutrition: 'Nutrición', chooseSize: 'Elige el tamaño', pickBread: 'Elige el pan', makeItYours: 'Personalízalo',
+        included: 'Incluido', footerSupport: 'Atención al cliente'
+      },
+      'fr-FR': {
+        greeting: 'Bonjour, amateur de sandwichs ! ', tagline: 'Mangez frais. Vivez frais.',
+        navHome: 'Accueil', navMenu: 'Menu', navOffers: 'Offres', navAbout: 'À propos', navSupport: 'Assistance',
+        searchPlaceholder: 'Recherchez votre sandwich préféré...', regionTitle: 'Langue et région',
+        searchResults: 'Résultats de recherche', showing: 'Affichage de', resultSuffix: 'résultats pour', clearSearch: 'Effacer la recherche',
+        noMatches: 'Aucun sandwich ne correspond. Essayez un autre ingrédient ou une autre catégorie.',
+        popularSubs: 'Sandwichs populaires', popularSubDesc: 'Des favoris frais, préparés à votre goût.', viewAll: 'Tout voir',
+        offerEyebrow: 'Offre exclusive', offerHeading: 'Jusqu’à 25 % de réduction', offerSub: 'Sur certains menus', orderNow: 'Commander',
+        aboutHeading: 'Fraîcheur par conception',
+        supportHeading: 'Besoin d’aide ?', supportDesc: 'Une question sur votre commande ? Notre équipe est là pour vous.',
+        callTitle: 'Appelez-nous', callDesc: 'Tous les jours, 8h – 22h', emailTitle: 'Envoyez un e-mail', emailDesc: 'Réponse sous un jour ouvré',
+        chatTitle: 'Chat en direct', chatDesc: 'Réponses en quelques minutes', onlineNow: 'En ligne', faqTitle: 'Questions fréquentes',
+        needHelp: 'Aide ?', yourBag: 'Votre panier', emptyBag: 'Votre panier est vide', emptyBagDesc: 'Ajoutez un sandwich pour commencer.',
+        subtotal: 'Sous-total', taxesCalc: 'Taxes calculées à la commande', checkout: 'Commander',
+        viewDetails: 'Voir détails', addToBag: 'Ajouter au panier', aboutThis: 'À propos de ce sandwich', whatsInside: 'Ingrédients',
+        nutrition: 'Nutrition', chooseSize: 'Choisissez la taille', pickBread: 'Choisissez le pain', makeItYours: 'Personnalisez',
+        included: 'Inclus', footerSupport: 'Service client'
+      },
+      'de-DE': {
+        greeting: 'Hallo, Sandwich-Fan! ', tagline: 'Frisch essen. Frisch leben.',
+        navHome: 'Start', navMenu: 'Menü', navOffers: 'Angebote', navAbout: 'Über uns', navSupport: 'Hilfe',
+        searchPlaceholder: 'Lieblingssandwich suchen...', regionTitle: 'Sprache & Region',
+        searchResults: 'Suchergebnisse', showing: 'Anzeige von', resultSuffix: 'Ergebnissen für', clearSearch: 'Suche löschen',
+        noMatches: 'Keine passenden Sandwiches gefunden. Versuche eine andere Zutat oder Kategorie.',
+        popularSubs: 'Beliebte Subs', popularSubDesc: 'Frische Favoriten, ganz nach deinem Geschmack.', viewAll: 'Alle ansehen',
+        offerEyebrow: 'Exklusives Angebot', offerHeading: 'Bis zu 25 % Rabatt', offerSub: 'Auf ausgewählte Menüs', orderNow: 'Jetzt bestellen',
+        aboutHeading: 'Frisch durch Design',
+        supportHeading: 'Brauchst du Hilfe?', supportDesc: 'Fragen zu deiner Bestellung? Unser Team hilft gern.',
+        callTitle: 'Ruf uns an', callDesc: 'Täglich, 8 – 22 Uhr', emailTitle: 'E-Mail senden', emailDesc: 'Antwort innerhalb eines Werktags',
+        chatTitle: 'Live-Chat', chatDesc: 'Antworten in wenigen Minuten', onlineNow: 'Online', faqTitle: 'Häufige Fragen',
+        needHelp: 'Hilfe?', yourBag: 'Deine Tasche', emptyBag: 'Deine Tasche ist leer', emptyBagDesc: 'Füge ein Sandwich hinzu.',
+        subtotal: 'Zwischensumme', taxesCalc: 'Steuern an der Kasse berechnet', checkout: 'Zur Kasse',
+        viewDetails: 'Details ansehen', addToBag: 'In die Tasche', aboutThis: 'Über dieses Sandwich', whatsInside: 'Zutaten',
+        nutrition: 'Nährwerte', chooseSize: 'Größe wählen', pickBread: 'Brot wählen', makeItYours: 'Selbst gestalten',
+        included: 'Inbegriffen', footerSupport: 'Kundenservice'
+      },
+      'pt-BR': {
+        greeting: 'Olá, amante de sanduíches! ', tagline: 'Coma fresco. Viva fresco.',
+        navHome: 'Início', navMenu: 'Cardápio', navOffers: 'Ofertas', navAbout: 'Sobre', navSupport: 'Ajuda',
+        searchPlaceholder: 'Busque seu sanduíche favorito...', regionTitle: 'Idioma e região',
+        searchResults: 'Resultados da busca', showing: 'Mostrando', resultSuffix: 'resultados para', clearSearch: 'Limpar busca',
+        noMatches: 'Nenhum sanduíche encontrado. Tente outro ingrediente ou categoria.',
+        popularSubs: 'Subs populares', popularSubDesc: 'Favoritos frescos, do seu jeito.', viewAll: 'Ver todos',
+        offerEyebrow: 'Oferta exclusiva', offerHeading: 'Até 25% de desconto', offerSub: 'Em combos selecionados', orderNow: 'Pedir agora',
+        aboutHeading: 'Fresco por design',
+        supportHeading: 'Precisa de ajuda?', supportDesc: 'Dúvidas sobre seu pedido? Nossa equipe ajuda.',
+        callTitle: 'Ligue para nós', callDesc: 'Todos os dias, 8h – 22h', emailTitle: 'Envie um e-mail', emailDesc: 'Respondemos em um dia útil',
+        chatTitle: 'Chat ao vivo', chatDesc: 'Respostas em poucos minutos', onlineNow: 'Online', faqTitle: 'Perguntas frequentes',
+        needHelp: 'Ajuda?', yourBag: 'Sua sacola', emptyBag: 'Sua sacola está vazia', emptyBagDesc: 'Adicione um sanduíche para começar.',
+        subtotal: 'Subtotal', taxesCalc: 'Impostos calculados no checkout', checkout: 'Finalizar',
+        viewDetails: 'Ver detalhes', addToBag: 'Adicionar à sacola', aboutThis: 'Sobre este sanduíche', whatsInside: 'Ingredientes',
+        nutrition: 'Nutrição', chooseSize: 'Escolha o tamanho', pickBread: 'Escolha o pão', makeItYours: 'Personalize',
+        included: 'Incluído', footerSupport: 'Atendimento ao cliente'
+      }
+    };
+
+    // ------------------------------------------------------------------
+    // State
+    // ------------------------------------------------------------------
+    const state = {
+      region: 'US',
+      lang: 'en-US',
+      category: 'all',
+      query: '',
+      favorites: new Set(),
+      cart: new Map(),
+      slide: 0,
+      selected: null,
+      modal: { size: '6', bread: 'italian', extras: new Set() },
+      checkout: { step: 1, fulfillment: 'pickup', payment: 'card', total: 0 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    function money(n) {
+      const r = REGIONS[state.region] || REGIONS.US;
+      return new Intl.NumberFormat(safeLocale(r.locale), { style: 'currency', currency: r.currency }).format(n * r.rate);
+    }
+    const EN_EXTRA = {
+      copyright: '© 2026 Steaming Chef. All rights reserved.',
+      taxLabel: 'Tax (8%)', totalLabel: 'Total',
+      chatReplyCustomize: 'Just tap any sandwich! You can pick your size, bread, and extras before adding it to your bag.',
+      chatReplyTrack: 'Your order is being freshly made. Most orders are ready in 5-10 minutes - we will show a notification when it is ready.',
+      chatReplyDelivery: 'Delivery is available on selected combos. Call us at 1 (800) 555-0142 and we will check your area.',
+      chatReplyDefault: 'Thanks for reaching out! A member of our team will jump in shortly. For anything urgent, give us a call.',
+      heroLimited: 'Limited Time', heroBigFlavor: 'Big Flavor.', heroFreshChoice: 'Fresh Choice.', heroDesc1: 'Made fresh. Made for you. Every single time.',
+      heroBuildEyebrow: 'Build Your Own', heroBuildTitle1: 'Your Sub.', heroBuildTitle2: 'Your Rules.',
+      heroBuildDesc: 'Pick your bread, pile on the good stuff, and make it yours.', buildASub: 'Build a Sub',
+      heroFreshEyebrow: 'Fresh Daily', heroVeggieTitle1: 'Veggie Good.', heroVeggieTitle2: 'All Green.',
+      heroVeggieDesc: 'Crunchy, colorful, and packed with plants. Guilt-free and delicious.',
+      catAll: 'All', catSubs: 'Subs', catWraps: 'Wraps', catSalads: 'Salads', catDrinks: 'Drinks', catCookies: 'Cookies', catSides: 'Sides',
+      badgeBestseller: 'BESTSELLER', badgePopular: 'POPULAR', badgeLowCal: 'LOW CAL', badgeFavorite: 'FAVORITE',
+      badgeSpicy: 'SPICY', badgeClassic: 'CLASSIC', badgeCold: 'COLD', badgeBakedFresh: 'BAKED FRESH', badgeShareable: 'SHAREABLE',
+      size6: '6 inch', size12: '12 inch', breadItalian: 'Italian', breadWheat: 'Wheat', breadFlatbread: 'Flatbread', breadLettuce: 'Lettuce Wrap',
+      extraAvocado: 'Avocado', extraBacon: 'Crispy Bacon', extraCheese: 'Extra Cheese', extraPeppers: 'Banana Peppers',
+      val1Title: 'Made Fresh Daily', val1Desc: 'Baked bread, crisp veggies, and ingredients prepped every morning.',
+      val2Title: 'Ready in Minutes', val2Desc: 'Order ahead and skip the line. Your sub is waiting when you arrive.',
+      val3Title: 'Built Your Way', val3Desc: 'Every bread, spread, and topping is a choice. Nothing is one-size-fits-all.',
+      chatWithUs: 'Chat with us', faq1Q: 'How do I customize my sub?', faq1A: 'Tap any sandwich to choose your size, bread, and extra toppings. Your price updates as you build it.',
+      faq2Q: 'Can I order ahead and pick up?', faq2A: "Yes! Add items to your bag, check out, and we'll have everything ready when you arrive.",
+      faq3Q: 'What are your opening hours?', faq3A: "We're open seven days a week, from 8am to 10pm. Fresh bread is baked every morning.",
+      faq4Q: 'Do you offer delivery?', faq4A: 'Delivery is available on selected combos. Chat with us or call your local store for details.',
+      drawerAbout: 'About us', drawerFresh: 'Fresh is', drawerBetter: 'always better.', drawerOrderAhead: 'Order ahead and pick up in minutes.',
+      searchCountries: 'Search countries', cartWaiting: 'Your order is waiting', cartItem: 'item in your bag', cartItems: 'items in your bag', regular: 'Regular',
+      supportTitle: 'Support', supportOnline: "We're online", chatWelcome: 'Hi there! Welcome to Steaming Chef support. How can we help today?',
+      chatPrompt1: 'Customize a sub', chatPrompt2: 'Track my order', chatPrompt3: 'Delivery info', typeMessage: 'Type your message',
+      callLink: 'Call', emailLink: 'Email', checkoutTitle: 'Checkout', step1: 'Step 1 of 3 - Your details', step2: 'Step 2 of 3 - Payment', stepDone: 'Order confirmed',
+      howOrder: 'How would you like your order?', pickup: 'Pickup', pickupDesc: 'Ready in 10 minutes', delivery: 'Delivery', deliveryDesc: 'To your door in 25 minutes',
+      yourName: 'Your name', phoneNumber: 'Phone number', emailAddress: 'Email address', deliveryAddress: 'Delivery address',
+      continuePayment: 'Continue to payment', paymentMethod: 'Payment method', cardEnding: 'Card ending in 4242', cashPickup: 'Cash on pickup',
+      digitalWallet: 'Digital wallet', back: 'Back', placeOrder: 'Place order', orderPlaced: 'Order Placed!', thanksPrefix: 'Thanks,',
+      thanksSuffix: '. Your food is being made fresh.', orderNumber: 'Order number', estimatedTime: 'Estimated time', orderType: 'Order type',
+      totalPaid: 'Total paid', backToMenu: 'Back to menu', errName: 'Please enter your name.', errPhone: 'Please enter a phone number.',
+      errAddress: 'Please enter a delivery address.', toastAdded: 'Added to bag', toastOrder: 'Order placed! Watch for your confirmation.',
+      toastNotify: 'You have 3 new offers waiting', toastFilter: 'Tip: tap a category to filter the menu', toastProfile: 'Profile coming soon - enjoy your sandwich!'
+    };
+    products.forEach((p) => {
+      EN_EXTRA['name_' + p.id] = p.name;
+      EN_EXTRA['desc_' + p.id] = p.description;
+      EN_EXTRA['long_' + p.id] = p.longDescription;
+    });
+
+    function t(key) {
+      const inline = translations[state.lang] && translations[state.lang][key];
+      if (inline) return inline;
+      const code = state.lang.split('-')[0];
+      const auto = window.UI_TRANSLATIONS && window.UI_TRANSLATIONS[code];
+      return (auto && auto[key]) || translations['en-US'][key] || EN_EXTRA[key] || key;
+    }
+
+    const badgeKeys = {
+      'BESTSELLER': 'badgeBestseller', 'POPULAR': 'badgePopular', 'LOW CAL': 'badgeLowCal',
+      'FAVORITE': 'badgeFavorite', 'SPICY': 'badgeSpicy', 'CLASSIC': 'badgeClassic',
+      'COLD': 'badgeCold', 'BAKED FRESH': 'badgeBakedFresh', 'SHAREABLE': 'badgeShareable'
+    };
+    function badgeText(product) {
+      return badgeKeys[product.badge] ? t(badgeKeys[product.badge]) : product.badge;
+    }
+
+    function displayNames() {
+      const loc = (state.lang || 'en-US').split('-')[0];
+      try {
+        return {
+          language: new Intl.DisplayNames([loc], { type: 'language' }),
+          region: new Intl.DisplayNames([loc], { type: 'region' })
+        };
+      } catch (e) {
+        return {
+          language: new Intl.DisplayNames(['en'], { type: 'language' }),
+          region: new Intl.DisplayNames(['en'], { type: 'region' })
+        };
+      }
+    }
+    function langName(code) {
+      try { return displayNames().language.of(code) || code; }
+      catch (e) { return code; }
+    }
+    function countryName(region) {
+      try { return displayNames().region.of(region.code) || region.name; }
+      catch (e) { return region.name; }
+    }
+
+    // ------------------------------------------------------------------
+    // Toast
+    // ------------------------------------------------------------------
+    let toastTimer;
+    function showToast(message) {
+      $('toastText').textContent = message;
+      const toast = $('toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex', 'toast-in');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex', 'toast-in');
+      }, 2200);
+    }
+
+    // ------------------------------------------------------------------
+    // Categories
+    // ------------------------------------------------------------------
+    function renderCategories() {
+      $('categoryStrip').innerHTML = categories.map((cat) => {
+        const active = cat.id === state.category;
+        return `
+          <button type="button" data-category="${cat.id}" class="group flex w-16 shrink-0 flex-col items-center gap-2 press sm:w-20">
+            <span class="grid h-16 w-16 place-items-center rounded-full bg-white p-1 shadow-card ring-2 transition-all sm:h-20 sm:w-20 ${active ? 'ring-gold' : 'ring-transparent group-hover:ring-line-variant/50'}">
+              <img src="${cat.image}" alt="${cat.label}" class="h-full w-full rounded-full object-cover" onerror="this.style.visibility='hidden'"/>
+            </span>
+            <span class="text-[12px] font-bold ${active ? 'text-brand' : 'text-ink-variant'}">${t(cat.key)}</span>
+          </button>`;
+      }).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // Products and dedicated search results
+    // ------------------------------------------------------------------
+    function matchesQuery(p, q) {
+      return !q || (p.name + ' ' + p.description + ' ' + p.longDescription + ' ' + p.category + ' ' + p.ingredients.join(' ')).toLowerCase().includes(q);
+    }
+
+    function productCard(p) {
+      const fav = state.favorites.has(p.id);
+      const badgeClass = p.badgeStyle === 'gold' ? 'bg-gold text-gold-on' : p.badgeStyle === 'soft' ? 'bg-brand-soft text-white' : 'bg-brand text-white';
+      return `
+        <article class="group fade-up overflow-hidden rounded-lg bg-white shadow-card transition-shadow hover:shadow-float">
+          <div class="relative h-36 overflow-hidden bg-cream-high sm:h-40">
+            <img src="${p.image}" alt="${p.name}" class="h-full w-full object-cover transition-transform duration-[240ms] group-hover:scale-105" onerror="this.style.display='none'"/>
+            <span class="absolute left-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${badgeClass}">${badgeText(p)}</span>
+            <button type="button" data-fav="${p.id}" aria-label="${fav ? 'Remove' : 'Add'} ${p.name} ${fav ? 'from' : 'to'} favorites"
+              class="press absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-ink shadow-card">
+              <i class="${fav ? 'fa-solid text-danger' : 'fa-regular text-ink-variant'} fa-heart" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <button type="button" data-open="${p.id}" class="block w-full text-left">
+              <h3 class="text-base font-bold leading-tight group-hover:text-brand">${t('name_' + p.id)}</h3>
+            </button>
+            <p class="clamp-2 mt-1.5 min-h-[40px] text-[12px] leading-5 text-ink-variant">${t('desc_' + p.id)}</p>
+            <button type="button" data-open="${p.id}" class="press mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:text-brand-deep">
+              ${t('viewDetails')} <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+            </button>
+            <div class="mt-2.5 flex items-center gap-1.5 text-[12px]">
+              <i class="fa-solid fa-star text-gold" aria-hidden="true"></i>
+              <span class="font-bold">${p.rating.toFixed(1)}</span>
+              <span class="text-ink-variant">(${p.reviews})</span>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-mono text-lg font-bold">${money(p.price)}</span>
+              <button type="button" data-add="${p.id}" aria-label="Add ${p.name} to bag"
+                class="press grid h-11 w-11 place-items-center rounded-full bg-brand text-white shadow-card hover:bg-brand-deep">
+                <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderProducts() {
+      const q = state.query.trim().toLowerCase();
+      const searching = !!q;
+      $('searchSection').classList.toggle('hidden', !searching);
+      $('menu').classList.toggle('hidden', searching);
+      if (searching) {
+        const matches = products.filter((p) => matchesQuery(p, q));
+        $('resultCount').textContent = matches.length;
+        $('resultTerm').textContent = '“' + state.query.trim() + '”';
+        $('searchGrid').innerHTML = matches.map(productCard).join('');
+        $('searchEmpty').classList.toggle('hidden', matches.length > 0);
+      } else {
+        const list = products.filter((p) => state.category === 'all' || p.category === state.category);
+        $('emptyState').classList.toggle('hidden', list.length > 0);
+        $('productGrid').innerHTML = list.map(productCard).join('');
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Cart
+    // ------------------------------------------------------------------
+    function cartCount() {
+      return Array.from(state.cart.values()).reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function cartTotal() {
+      return Array.from(state.cart.values()).reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function updateCartBadge() {
+      const badge = $('cartCount');
+      const count = cartCount();
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+      badge.classList.toggle('grid', count > 0);
+      if (count > 0) {
+        badge.classList.remove('pop');
+        void badge.offsetWidth;
+        badge.classList.add('pop');
+      }
+    }
+
+    function addToCart(product, price, label) {
+      const key = product.id + '|' + label;
+      const existing = state.cart.get(key);
+      if (existing) existing.qty += 1;
+      else state.cart.set(key, { name: t('name_' + product.id), image: product.image, price, qty: 1, label });
+      updateCartBadge();
+      renderCart();
+      showToast(t('toastAdded') + ' — ' + product.name);
+    }
+
+    function renderCart() {
+      const items = Array.from(state.cart.entries());
+      $('cartItems').innerHTML = items.length
+        ? items.map(([key, item]) => `
+            <div class="mb-4 flex gap-3 rounded-lg border border-line-variant/50 p-3">
+              <img src="${item.image}" alt="${item.name}" class="h-16 w-16 shrink-0 rounded-md object-cover" onerror="this.style.visibility='hidden'"/>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-bold">${item.name}</p>
+                <p class="truncate text-xs text-ink-variant">${item.label}</p>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-qty="dec" data-key="${key}" class="press grid h-8 w-8 place-items-center rounded-full bg-cream-low text-xs font-bold">−</button>
+                    <span class="font-mono text-xs font-bold">${item.qty}</span>
+                    <button type="button" data-qty="inc" data-key="${key}" class="press grid h-8 w-8 place-items-center rounded-full bg-brand text-xs font-bold text-white">+</button>
+                  </div>
+                  <span class="font-mono text-sm font-bold">${money(item.price * item.qty)}</span>
+                </div>
+              </div>
+            </div>`).join('')
+        : `<div class="flex h-full flex-col items-center justify-center text-center">
+             <span class="grid h-16 w-16 place-items-center rounded-full bg-cream-low text-2xl text-brand"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+             <p class="mt-4 font-bold">${t('emptyBag')}</p>
+             <p class="mt-1 text-sm text-ink-variant">${t('emptyBagDesc')}</p>
+           </div>`;
+
+      $('cartTotal').textContent = money(cartTotal());
+      $('cartSubtitle').textContent = items.length ? `${cartCount()} ${cartCount() === 1 ? t('cartItem') : t('cartItems')}` : t('cartWaiting');
+      $('checkoutBtn').disabled = items.length === 0;
+      $('checkoutBtn').classList.toggle('opacity-50', items.length === 0);
+    }
+
+    // ------------------------------------------------------------------
+    // Product detail view (each sandwich has its own #product/<id> URL)
+    // ------------------------------------------------------------------
+    function showProductDetails(product) {
+      state.selected = product;
+      state.modal = { size: '6', bread: 'italian', extras: new Set() };
+      $('modalImage').src = product.image;
+      $('modalImage').alt = product.name;
+      $('modalTitle').textContent = t('name_' + product.id);
+      $('modalDescription').textContent = t('desc_' + product.id);
+      $('modalBasePrice').textContent = money(product.price);
+      $('modalLongDesc').textContent = t('long_' + product.id);
+      $('modalBadge').textContent = badgeText(product);
+      $('modalRating').innerHTML = `<i class="fa-solid fa-star text-gold" aria-hidden="true"></i> ${product.rating.toFixed(1)} (${product.reviews})`;
+      $('modalIngredients').innerHTML = product.ingredients.map((i) => `<span class="rounded-full bg-cream-low px-2.5 py-1 text-[11px] font-semibold text-ink-variant">${i}</span>`).join('');
+      $('modalNutrition').innerHTML = `
+        <span>Calories</span><span class="text-right font-bold text-ink">${product.nutrition.calories}</span>
+        <span>Protein</span><span class="text-right font-bold text-ink">${product.nutrition.protein}</span>
+        <span>Carbs</span><span class="text-right font-bold text-ink">${product.nutrition.carbs}</span>
+        <span>Fat</span><span class="text-right font-bold text-ink">${product.nutrition.fat}</span>`;
+      renderModalOptions();
+      $('modalOverlay').classList.remove('hidden');
+      $('modalOverlay').classList.add('flex');
+      $('modalOverlay').setAttribute('aria-hidden', 'false');
+      $('modalOverlay').removeAttribute('inert');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideProductDetails() {
+      $('modalOverlay').classList.add('hidden');
+      $('modalOverlay').classList.remove('flex');
+      $('modalOverlay').setAttribute('aria-hidden', 'true');
+      $('modalOverlay').setAttribute('inert', '');
+      document.body.style.overflow = '';
+    }
+
+    function openModal(product) {
+      const target = '#product/' + product.id;
+      if (location.hash !== target) history.pushState(null, '', target);
+      showProductDetails(product);
+    }
+
+    function closeModal() {
+      if (location.hash.startsWith('#product/')) history.pushState(null, '', location.pathname + location.search);
+      hideProductDetails();
+    }
+
+    function syncProductFromHash() {
+      const match = location.hash.match(/^#product\/(.+)$/);
+      if (match) {
+        const product = products.find((p) => p.id === decodeURIComponent(match[1]));
+        if (product) showProductDetails(product);
+      } else {
+        hideProductDetails();
+      }
+    }
+    window.addEventListener('hashchange', syncProductFromHash);
+    window.addEventListener('popstate', syncProductFromHash);
+
+    function modalPrice() {
+      if (!state.selected) return 0;
+      const size = sizes.find((s) => s.id === state.modal.size);
+      let price = state.selected.price + (size ? size.delta : 0);
+      state.modal.extras.forEach((id) => {
+        const extra = extras.find((e) => e.id === id);
+        if (extra) price += extra.price;
+      });
+      return price;
+    }
+
+    function renderModalOptions() {
+      $('sizeOptions').innerHTML = sizes.map((s) => {
+        const active = state.modal.size === s.id;
+        return `<button type="button" data-size="${s.id}" class="press rounded-lg border px-3 py-2.5 text-left text-sm font-semibold ${active ? 'border-brand bg-brand-pale/40 text-brand-deep' : 'border-line-variant/60 text-ink-variant'}">
+          <span class="block">${t(s.key)}</span>
+          <span class="font-mono text-[11px] text-ink-variant">${s.delta ? '+' + money(s.delta) : t('included')}</span>
+        </button>`;
+      }).join('');
+
+      $('breadOptions').innerHTML = breads.map((b) => {
+        const active = state.modal.bread === b.id;
+        return `<button type="button" data-bread="${b.id}" class="press rounded-full px-4 py-2 text-xs font-bold ${active ? 'bg-brand text-white' : 'bg-cream-low text-ink-variant hover:bg-cream-high'}">${t(b.key)}</button>`;
+      }).join('');
+
+      $('extraOptions').innerHTML = extras.map((e) => {
+        const active = state.modal.extras.has(e.id);
+        return `<button type="button" data-extra="${e.id}" class="press flex items-center justify-between rounded-lg border px-3 py-2.5 text-sm ${active ? 'border-brand bg-brand-pale/30' : 'border-line-variant/60'}">
+          <span class="flex items-center gap-2 font-semibold ${active ? 'text-brand-deep' : 'text-ink-variant'}">
+            <i class="${active ? 'fa-solid fa-circle-check text-brand' : 'fa-regular fa-circle text-ink-variant'}" aria-hidden="true"></i>${t(e.key)}
+          </span>
+          <span class="font-mono text-xs text-ink-variant">+${money(e.price)}</span>
+        </button>`;
+      }).join('');
+
+      $('modalTotal').textContent = money(modalPrice());
+    }
+
+    // ------------------------------------------------------------------
+    // Drawers
+    // ------------------------------------------------------------------
+    function openDrawer() {
+      $('drawerOverlay').classList.remove('hidden');
+      $('sideDrawer').classList.remove('-translate-x-full');
+      $('sideDrawer').setAttribute('aria-hidden', 'false');
+      $('sideDrawer').removeAttribute('inert');
+    }
+    function closeDrawer() {
+      $('drawerOverlay').classList.add('hidden');
+      $('sideDrawer').classList.add('-translate-x-full');
+      $('sideDrawer').setAttribute('aria-hidden', 'true');
+      $('sideDrawer').setAttribute('inert', '');
+    }
+    function openCart() {
+      $('cartOverlay').classList.remove('hidden');
+      $('cartDrawer').classList.remove('translate-x-full');
+      $('cartDrawer').setAttribute('aria-hidden', 'false');
+      $('cartDrawer').removeAttribute('inert');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      $('cartOverlay').classList.add('hidden');
+      $('cartDrawer').classList.add('translate-x-full');
+      $('cartDrawer').setAttribute('aria-hidden', 'true');
+      $('cartDrawer').setAttribute('inert', '');
+      document.body.style.overflow = '';
+    }
+
+    // ------------------------------------------------------------------
+    // Hero carousel
+    // ------------------------------------------------------------------
+    let carouselTimer;
+    function setSlide(index) {
+      state.slide = (index + heroSlides.length) % heroSlides.length;
+      document.querySelectorAll('.hero-slide').forEach((slide) => {
+        const active = Number(slide.dataset.slide) === state.slide;
+        slide.classList.toggle('hidden', !active);
+        slide.classList.toggle('flex', active);
+      });
+      document.querySelectorAll('.dot').forEach((dot) => {
+        const active = Number(dot.dataset.dot) === state.slide;
+        dot.classList.toggle('w-5', active);
+        dot.classList.toggle('bg-gold', active);
+        dot.classList.toggle('bg-white/40', !active);
+      });
+      const hero = $('heroImage');
+      hero.style.opacity = '0';
+      setTimeout(() => {
+        hero.src = heroSlides[state.slide].image;
+        hero.alt = heroSlides[state.slide].alt;
+        hero.style.opacity = '1';
+      }, 120);
+    }
+    function startCarousel() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => setSlide(state.slide + 1), 6000);
+    }
+
+    // ------------------------------------------------------------------
+    // Events
+    // ------------------------------------------------------------------
+    $('categoryStrip').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-category]');
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      renderCategories();
+      renderProducts();
+    });
+
+    function handleProductClick(e) {
+      const fav = e.target.closest('[data-fav]');
+      if (fav) {
+        const id = fav.dataset.fav;
+        if (state.favorites.has(id)) state.favorites.delete(id);
+        else state.favorites.add(id);
+        renderProducts();
+        return;
+      }
+      const add = e.target.closest('[data-add]');
+      if (add) {
+        const product = products.find((p) => p.id === add.dataset.add);
+        if (product) addToCart(product, product.price, t('regular') + ' · ' + product.name);
+        return;
+      }
+      const open = e.target.closest('[data-open]');
+      if (open) {
+        const product = products.find((p) => p.id === open.dataset.open);
+        if (product) openModal(product);
+      }
+    }
+    $('productGrid').addEventListener('click', handleProductClick);
+    $('searchGrid').addEventListener('click', handleProductClick);
+
+    function resetSearch() {
+      $('searchInput').value = '';
+      state.query = '';
+      $('clearSearch').classList.add('hidden');
+      renderProducts();
+    }
+
+    $('searchInput').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      $('clearSearch').classList.toggle('hidden', !state.query);
+      renderProducts();
+    });
+    $('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        $('searchSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    $('clearSearch').addEventListener('click', () => {
+      resetSearch();
+      $('searchInput').focus();
+    });
+    $('resetSearch').addEventListener('click', resetSearch);
+
+    $('viewAllBtn').addEventListener('click', () => {
+      state.category = 'all';
+      state.query = '';
+      $('searchInput').value = '';
+      $('clearSearch').classList.add('hidden');
+      renderCategories();
+      renderProducts();
+      $('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('filterBtn').addEventListener('click', () => showToast(t('toastFilter')));
+    $('notifyBtn').addEventListener('click', () => showToast(t('toastNotify')));
+    $('menuBtn').addEventListener('click', openDrawer);
+    $('closeDrawer').addEventListener('click', closeDrawer);
+    $('drawerOverlay').addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', closeDrawer));
+
+    $('cartBtn').addEventListener('click', openCart);
+    $('closeCart').addEventListener('click', closeCart);
+    $('cartOverlay').addEventListener('click', closeCart);
+    $('orderFab').addEventListener('click', openCart);
+
+    $('cartItems').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qty]');
+      if (!btn) return;
+      const key = btn.dataset.key;
+      const item = state.cart.get(key);
+      if (!item) return;
+      if (btn.dataset.qty === 'inc') item.qty += 1;
+      else {
+        item.qty -= 1;
+        if (item.qty <= 0) state.cart.delete(key);
+      }
+      updateCartBadge();
+      renderCart();
+    });
+
+    // ------------------------------------------------------------------
+    // Checkout flow
+    // ------------------------------------------------------------------
+    function setCheckoutStep(step) {
+      state.checkout.step = step;
+      $('checkoutStepDetails').classList.toggle('hidden', step !== 1);
+      $('checkoutStepPayment').classList.toggle('hidden', step !== 2);
+      $('checkoutStepDone').classList.toggle('hidden', step !== 3);
+      $('checkoutStepLabel').textContent = [t('step1'), t('step2'), t('stepDone')][step - 1];
+      $('checkoutOverlay').querySelector('.overflow-y-auto').scrollTop = 0;
+    }
+
+    function openCheckout() {
+      if (state.cart.size === 0) return;
+      closeCart();
+      state.checkout.fulfillment = 'pickup';
+      state.checkout.payment = 'card';
+      $('checkoutError').classList.add('hidden');
+      $('addressField').classList.add('hidden');
+      document.querySelectorAll('[data-fulfillment]').forEach((b) => {
+        const active = b.dataset.fulfillment === 'pickup';
+        b.className = `checkout-choice press rounded-lg border p-3 text-left text-sm font-bold ${active ? 'border-brand bg-brand-pale/40 text-brand-deep' : 'border-line-variant/60 text-ink-variant'}`;
+        b.querySelector('span').className = 'mt-1 block text-[11px] font-normal text-ink-variant';
+      });
+      document.querySelectorAll('[data-payment]').forEach((b) => {
+        const active = b.dataset.payment === 'card';
+        b.className = `checkout-pay press flex items-center justify-between rounded-lg border px-4 py-3 text-left text-sm font-bold ${active ? 'border-brand bg-brand-pale/40 text-brand-deep' : 'border-line-variant/60 text-ink-variant'}`;
+        b.lastElementChild.className = active ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+      });
+      const subtotal = cartTotal();
+      const tax = Math.round(subtotal * 0.08 * 100) / 100;
+      const total = Math.round((subtotal + tax) * 100) / 100;
+      state.checkout.total = total;
+      $('checkoutSummary').innerHTML = Array.from(state.cart.values()).map((item) => `
+        <div class="flex justify-between gap-3 text-sm">
+          <span class="text-ink-variant">${item.qty} × ${item.name} <span class="block text-[11px]">${item.label}</span></span>
+          <span class="font-mono font-bold text-ink">${money(item.price * item.qty)}</span>
+        </div>`).join('');
+      $('checkoutSubtotal').textContent = money(subtotal);
+      $('checkoutTax').textContent = money(tax);
+      $('checkoutGrandTotal').textContent = money(total);
+      $('placeOrderTotal').textContent = '· ' + money(total);
+      setCheckoutStep(1);
+      $('checkoutOverlay').classList.remove('hidden');
+      $('checkoutOverlay').classList.add('flex');
+      $('checkoutOverlay').setAttribute('aria-hidden', 'false');
+      $('checkoutOverlay').removeAttribute('inert');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckout() {
+      $('checkoutOverlay').classList.add('hidden');
+      $('checkoutOverlay').classList.remove('flex');
+      $('checkoutOverlay').setAttribute('aria-hidden', 'true');
+      $('checkoutOverlay').setAttribute('inert', '');
+      document.body.style.overflow = '';
+    }
+
+    $('checkoutBtn').addEventListener('click', openCheckout);
+    $('closeCheckout').addEventListener('click', closeCheckout);
+    $('checkoutOverlay').addEventListener('click', (e) => {
+      if (e.target === $('checkoutOverlay')) closeCheckout();
+    });
+
+    document.querySelectorAll('[data-fulfillment]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.checkout.fulfillment = btn.dataset.fulfillment;
+        document.querySelectorAll('[data-fulfillment]').forEach((b) => {
+          const active = b === btn;
+          b.className = `checkout-choice press rounded-lg border p-3 text-left text-sm font-bold ${active ? 'border-brand bg-brand-pale/40 text-brand-deep' : 'border-line-variant/60 text-ink-variant'}`;
+          b.querySelector('span').className = 'mt-1 block text-[11px] font-normal text-ink-variant';
+        });
+        $('addressField').classList.toggle('hidden', state.checkout.fulfillment !== 'delivery');
+      });
+    });
+
+    document.querySelectorAll('[data-payment]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.checkout.payment = btn.dataset.payment;
+        document.querySelectorAll('[data-payment]').forEach((b) => {
+          const active = b === btn;
+          b.className = `checkout-pay press flex items-center justify-between rounded-lg border px-4 py-3 text-left text-sm font-bold ${active ? 'border-brand bg-brand-pale/40 text-brand-deep' : 'border-line-variant/60 text-ink-variant'}`;
+          b.lastElementChild.className = active ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+        });
+      });
+    });
+
+    $('toPaymentBtn').addEventListener('click', () => {
+      const name = $('checkoutName').value.trim();
+      const phone = $('checkoutPhone').value.trim();
+      const address = $('checkoutAddress').value.trim();
+      if (!name || !phone || (state.checkout.fulfillment === 'delivery' && !address)) {
+        const msg = !name ? t('errName') : !phone ? t('errPhone') : t('errAddress');
+        $('checkoutError').textContent = msg;
+        $('checkoutError').classList.remove('hidden');
+        return;
+      }
+      $('checkoutError').classList.add('hidden');
+      setCheckoutStep(2);
+    });
+    $('backToDetailsBtn').addEventListener('click', () => setCheckoutStep(1));
+
+    $('placeOrderBtn').addEventListener('click', () => {
+      const number = 'SC-' + Math.floor(1000 + Math.random() * 9000);
+      $('confirmName').textContent = $('checkoutName').value.trim().split(' ')[0];
+      $('confirmNumber').textContent = number;
+      $('confirmEta').textContent = state.checkout.fulfillment === 'delivery' ? '25–35 min' : '10–15 min';
+      $('confirmType').textContent = state.checkout.fulfillment === 'delivery' ? t('delivery') : t('pickup');
+      $('confirmTotal').textContent = money(state.checkout.total);
+      state.cart.clear();
+      updateCartBadge();
+      renderCart();
+      setCheckoutStep(3);
+      showToast(t('toastOrder'));
+    });
+
+    $('finishOrderBtn').addEventListener('click', () => {
+      closeCheckout();
+      $('top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === $('modalOverlay')) closeModal();
+    });
+    $('closeModal').addEventListener('click', closeModal);
+
+    $('sizeOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-size]');
+      if (!btn) return;
+      state.modal.size = btn.dataset.size;
+      renderModalOptions();
+    });
+    $('breadOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bread]');
+      if (!btn) return;
+      state.modal.bread = btn.dataset.bread;
+      renderModalOptions();
+    });
+    $('extraOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-extra]');
+      if (!btn) return;
+      const id = btn.dataset.extra;
+      if (state.modal.extras.has(id)) state.modal.extras.delete(id);
+      else state.modal.extras.add(id);
+      renderModalOptions();
+    });
+
+    $('addToBagBtn').addEventListener('click', () => {
+      if (!state.selected) return;
+      const size = sizes.find((s) => s.id === state.modal.size);
+      const bread = breads.find((b) => b.id === state.modal.bread);
+      const label = `${t(size.key)} · ${t(bread.key)}` + (state.modal.extras.size ? ' · ' + Array.from(state.modal.extras).map((id) => t(extras.find((x) => x.id === id).key)).join(', ') : '');
+      addToCart(state.selected, modalPrice(), label);
+      closeModal();
+    });
+
+    document.querySelectorAll('[data-order]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.order;
+        if (type === 'build') {
+          openModal(products[0]);
+          return;
+        }
+        const id = type === 'veggie' ? 'veggie' : type === 'combo' ? 'italian' : 'italian';
+        const product = products.find((p) => p.id === id);
+        if (product) openModal(product);
+      });
+    });
+
+    document.querySelectorAll('.dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        setSlide(Number(dot.dataset.dot));
+        startCarousel();
+      });
+    });
+
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.nav;
+        if (target === 'profile') {
+          showToast(t('toastProfile'));
+          return;
+        }
+        const el = $(target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!$('modalOverlay').classList.contains('hidden')) closeModal();
+      if (!$('cartDrawer').classList.contains('translate-x-full')) closeCart();
+      if (!$('sideDrawer').classList.contains('-translate-x-full')) closeDrawer();
+      if (!$('supportDrawer').classList.contains('translate-x-full')) closeSupport();
+      if (!$('checkoutOverlay').classList.contains('hidden')) closeCheckout();
+    });
+
+    // ------------------------------------------------------------------
+    // Customer support chat
+    // ------------------------------------------------------------------
+    function openSupport() {
+      $('supportOverlay').classList.remove('hidden');
+      $('supportDrawer').classList.remove('translate-x-full');
+      $('supportDrawer').setAttribute('aria-hidden', 'false');
+      $('supportDrawer').removeAttribute('inert');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => $('chatInput').focus(), 260);
+    }
+
+    function closeSupport() {
+      $('supportOverlay').classList.add('hidden');
+      $('supportDrawer').classList.add('translate-x-full');
+      $('supportDrawer').setAttribute('aria-hidden', 'true');
+      $('supportDrawer').setAttribute('inert', '');
+      document.body.style.overflow = '';
+    }
+
+    function sendChatMessage(text, key) {
+      const message = text.trim();
+      if (!message) return;
+      const log = $('chatLog');
+      const bubble = document.createElement('div');
+      bubble.className = 'ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-brand px-4 py-3 text-sm leading-relaxed text-white';
+      bubble.textContent = message;
+      log.appendChild(bubble);
+      $('chatInput').value = '';
+      log.scrollTop = log.scrollHeight;
+
+      const replies = {
+        customize: t('chatReplyCustomize'),
+        track: t('chatReplyTrack'),
+        deliveryinfo: t('chatReplyDelivery')
+      };
+      setTimeout(() => {
+        const reply = document.createElement('div');
+        reply.className = 'max-w-[85%] rounded-lg rounded-tl-none bg-cream-low px-4 py-3 text-sm leading-relaxed';
+        reply.textContent = replies[key] || t('chatReplyDefault');
+        log.appendChild(reply);
+        log.scrollTop = log.scrollHeight;
+      }, 450);
+    }
+
+    $('helpFab').addEventListener('click', openSupport);
+    document.querySelectorAll('[data-open-chat]').forEach((btn) => btn.addEventListener('click', openSupport));
+    $('closeSupport').addEventListener('click', closeSupport);
+    $('supportOverlay').addEventListener('click', closeSupport);
+    $('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendChatMessage($('chatInput').value);
+    });
+    document.querySelectorAll('[data-chat-prompt]').forEach((btn) => {
+      btn.addEventListener('click', () => sendChatMessage(btn.textContent.trim(), btn.dataset.chatPrompt));
+    });
+
+    // ------------------------------------------------------------------
+    // Language / region switching (every country)
+    // ------------------------------------------------------------------
+    function markActiveRegion() {
+      document.querySelectorAll('.region-option').forEach((btn) => {
+        const active = btn.dataset.region === state.region;
+        btn.classList.toggle('bg-brand-pale/60', active);
+        btn.classList.toggle('text-brand-deep', active);
+      });
+    }
+
+    function renderRegionOptions(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const list = regionList.filter((r) => !q || (r.name + ' ' + countryName(r) + ' ' + r.code + ' ' + r.currency + ' ' + langName(r.lang.split('-')[0])).toLowerCase().includes(q));
+      $('regionOptions').innerHTML = list.map((r) => `
+        <button type="button" data-region="${r.code}" class="region-option flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left text-xs font-semibold hover:bg-cream-low">
+          <span class="flex min-w-0 items-center gap-2">
+            <span class="text-base leading-none" aria-hidden="true">${r.flag}</span>
+            <span class="min-w-0">
+              <span class="block truncate">${countryName(r)}</span>
+              <span class="block truncate text-[10px] font-normal text-ink-variant">${langName(r.lang.split('-')[0])}</span>
+            </span>
+          </span>
+          <span class="font-mono text-[10px] text-ink-variant">${r.currency}</span>
+        </button>`).join('') || '<p class="px-2 py-3 text-xs text-ink-variant">No countries found</p>';
+      markActiveRegion();
+    }
+
+    function applyLanguage() {
+      const region = REGIONS[state.region] || REGIONS.US;
+      state.lang = region.lang;
+      document.documentElement.lang = region.lang.split('-')[0];
+      const rtl = ['ar', 'he', 'fa', 'ur', 'ps', 'sd'].includes(region.lang.split('-')[0]);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const value = t(el.dataset.i18n);
+        if (!value) return;
+        el.dir = rtl ? 'rtl' : 'ltr';
+        if (el.tagName === 'INPUT') el.placeholder = value;
+        else el.textContent = value;
+      });
+      $('regionLabel').textContent = region.short;
+      markActiveRegion();
+      if ($('checkoutOverlay').classList.contains('hidden')) $('checkoutStepLabel').textContent = t('step1');
+      try { localStorage.setItem('steamingchef-region', state.region); } catch (e) {}
+      renderCategories();
+      renderRegionOptions();
+      renderProducts();
+      renderCart();
+      renderModalOptions();
+    }
+
+    $('regionBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const menu = $('regionMenu');
+      const willOpen = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !willOpen);
+      $('regionBtn').setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) {
+        $('regionSearch').value = '';
+        renderRegionOptions();
+        $('regionSearch').focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#regionBtn') && !e.target.closest('#regionMenu')) {
+        $('regionMenu').classList.add('hidden');
+        $('regionBtn').setAttribute('aria-expanded', 'false');
+      }
+    });
+    $('regionSearch').addEventListener('input', (e) => renderRegionOptions(e.target.value));
+    $('regionOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('.region-option');
+      if (!btn) return;
+      state.region = btn.dataset.region;
+      applyLanguage();
+      $('regionMenu').classList.add('hidden');
+      $('regionBtn').setAttribute('aria-expanded', 'false');
+      $('regionSearch').value = '';
+      const r = REGIONS[state.region];
+      showToast(r.flag + ' ' + r.name + ' · ' + r.currency);
+    });
+
+    // ------------------------------------------------------------------
+    // Init
+    // ------------------------------------------------------------------
+    try {
+      const legacy = { 'en-US': 'US', 'en-GB': 'GB', 'es-ES': 'ES', 'fr-FR': 'FR', 'de-DE': 'DE', 'pt-BR': 'BR' };
+      let saved = localStorage.getItem('steamingchef-region');
+      if (legacy[saved]) saved = legacy[saved];
+      if (saved && REGIONS[saved]) state.region = saved;
+    } catch (e) {}
+    renderCategories();
+    renderRegionOptions();
+    applyLanguage();
+    renderProducts();
+    renderCart();
+    syncProductFromHash();
+    setSlide(0);
+    startCarousel();
+  </script>
+</body>
+</html>
